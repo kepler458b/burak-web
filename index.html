@@ -140,7 +140,7 @@ footer{padding:22px max(5vw,16px);color:#7c849a;font-size:14px;border-top:1px so
 </section>
 
 <section class="band" id="paketler" style="padding-top:0">
- <div class="in"><h2>Paketler</h2><div class="pk" id="pk"></div><p class="small">Bu bir taslak: fiyatlar ve örnek işler örnek içeriktir. Net teklifi kısa bir görüşmeden sonra veriyorum.</p></div>
+ <div class="in"><h2>Paketler</h2><div class="pk" id="pk"></div><p class="small">Fiyatlara alan adı ve hosting ücreti dahil değildir. Örnek işler temsilidir. Net teklifi kısa bir görüşmeden sonra veriyorum.</p></div>
 </section>
 
 <section class="band" id="isler" style="padding-top:0">
@@ -184,8 +184,8 @@ $('svc').innerHTML=[
  ['Bakım ve destek','Güncellemeler ve değişiklikler sizin yerinize, hızlıca.']
 ].map(([h,d],i)=>`<div class="card"><svg viewBox="0 0 44 44" fill="none" stroke="#7d93ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ic[i]}</svg><h3>${h}</h3><p>${d}</p></div>`).join('');
 $('pk').innerHTML=[
- ['Başlangıç','7.500 ₺','Tek sayfalık tanıtım sitesi',['Tek sayfa, mobil uyumlu','WhatsApp ve arama butonu','Google Haritalar konumu','1 haftada teslim'],0],
- ['İşletme','15.000 ₺','En çok tercih edilen',['5 sayfaya kadar','Teklif ve iletişim formu','Temel SEO ve hız ayarları','Kurumsal e-posta','1 ay ücretsiz destek'],1],
+ ['Başlangıç','12.500 ₺','Tek sayfalık tanıtım sitesi',['Tek sayfa, mobil uyumlu','WhatsApp ve arama butonu','Google Haritalar konumu','1 haftada teslim'],0],
+ ['İşletme','17.500 ₺','En çok tercih edilen',['5 sayfaya kadar','Teklif ve iletişim formu','Temel SEO ve hız ayarları','Kurumsal e-posta','1 ay ücretsiz destek'],1],
  ['Özel proje','Teklif ile','Menü, rezervasyon, online satış',['İhtiyaca göre sayfa','Online menü ya da katalog','Rezervasyon veya sipariş','Yönetim paneli'],0]
 ].map(([n,p,l,f,h])=>`<div class="card${h?' hi':''}"><span class="lbl">${l}</span><h3>${n}</h3><div class="pr">${p}</div><ul>${f.map(x=>`<li>${x}</li>`).join('')}</ul><a class="btn${h?'':' p'}" href="#iletisim"${h?' style="background:#fff;color:#1f2fa8;border-color:#fff"':''}>Bu paketi seç</a></div>`).join('');
 const pj=[['Kafe','Mahalle kafesi için menü sitesi','QR kodla açılan online menü, saatler ve konum.','#ff5a36'],['Ofis','Mimarlık ofisi tanıtım sitesi','Projeleri büyük görsellerle öne çıkaran hızlı bir site.','#3d5afe'],['Dükkân','Yerel fırın için sipariş sayfası','Pasta siparişi formu ve WhatsApp ile hızlı iletişim.','#3ddc84']];
