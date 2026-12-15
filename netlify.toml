@@ -1,2 +1,8 @@
 [build]
   publish = "."
+
+# Müşteri demoları arama motorlarında görünmesin
+[[headers]]
+  for = "/demo/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
