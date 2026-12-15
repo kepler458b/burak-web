@@ -130,7 +130,7 @@ footer{padding:22px max(5vw,16px);color:#7c849a;font-size:14px;border-top:1px so
    <div data-i="4"><small>3. hafta · Yayın</small><h2>Siteniz yayında.</h2><p>Kendi alan adınızda, hızlı ve Google'da bulunur halde. Müşterileriniz artık sizi buluyor.</p><div class="btns"><a class="btn p" href="#iletisim">Projeni başlat</a></div></div>
   </div>
   <div class="rail" id="rail"><div>Tanışma</div><div>Tasarım</div><div>Geliştirme</div><div>Yayın</div></div>
-  <span class="scroll-hint">Kaydırın ↓</span>
+  <span class="scroll-hint">Fareyi gezdirin, tıklayın, kaydırın ↓</span>
  </div>
 </section>
 
@@ -228,7 +228,11 @@ const jit=A.map(()=>[rnd(-1,1),rnd(-1,1),rnd(-1,1)]);
 let W=0,H=0,dpr=1,mx=0,my=0,tmx=0,tmy=0,P=0,cur=-1;
 function size(){dpr=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0)}
 addEventListener('resize',size);size();
-addEventListener('pointermove',e=>{tmx=e.clientX/innerWidth-.5;tmy=e.clientY/innerHeight-.5},{passive:true});
+const DX=new Float32Array(N),DY=new Float32Array(N),VX=new Float32Array(N),VY=new Float32Array(N);
+let cxp=-9999,cyp=-9999,inside=0,waves=[],ring=0;
+addEventListener('pointermove',e=>{tmx=e.clientX/innerWidth-.5;tmy=e.clientY/innerHeight-.5;const r=cv.getBoundingClientRect();cxp=e.clientX-r.left;cyp=e.clientY-r.top;inside=cyp>0&&cyp<r.height&&r.bottom>0?1:0},{passive:true});
+addEventListener('pointerleave',()=>{inside=0});
+cv.parentElement.addEventListener('pointerdown',e=>{if(e.target.closest('a,button'))return;const r=cv.getBoundingClientRect();waves.push({x:e.clientX-r.left,y:e.clientY-r.top,t:time})});
 const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),seg=(p,a,b)=>cl((p-a)/(b-a)),ez=t=>t<.5?4*t*t*t:1-((-2*t+2)**3)/2;
 const caps=[...document.querySelectorAll('.copy>div')],rail=[...$('rail').children];
 function prog(){const t=hero.offsetHeight-innerHeight;P=cl(-hero.getBoundingClientRect().top/Math.max(t,1));
@@ -240,15 +244,17 @@ addEventListener('scroll',prog,{passive:true});prog();
 let time=0,last=performance.now();
 function frame(now){
  const dt=Math.min(50,now-last);last=now;if(!rm)time+=dt/1000;
- mx+=(tmx-mx)*.05;my+=(tmy-my)*.05;
+ mx+=(tmx-mx)*.12;my+=(tmy-my)*.12;ring+=(inside-ring)*.1;
  const p=P,ab=ez(seg(p,.12,.28)),bc=ez(seg(p,.46,.7)),live=seg(p,.86,.97);
  const mob=W<700,sc=Math.min(W/(mob?760:1600),H/820)*(mob?1.05:1.05);
- const ox=mob?W/2:W*.67,oy=mob?H*.38:H*.5;
+ const ox=(mob?W/2:W*.67)+mx*60*(1-bc),oy=(mob?H*.38:H*.5)+my*40*(1-bc);
  // rotation: sphere spins, grid tilts, browser faces front
- const spin=time*.25*(1-bc);
- const ry=(spin+mx*.6)*(1-bc)+mx*.25*bc, rx=lerp(lerp(.25+my*.3,1.05,ab),my*.15,bc);
+ const spin=time*.12*(1-bc);
+ const ry=(spin+mx*2.4)*(1-bc)+mx*.35*bc, rx=lerp(lerp(.2+my*1.6,1.05+my*.5,ab),my*.25,bc);
  const cy=Math.cos(ry),sy=Math.sin(ry),cxr=Math.cos(rx),sxr=Math.sin(rx);
  cx.clearRect(0,0,W,H);
+ waves=waves.filter(w=>time-w.t<1.6);
+ const R=mob?90:140,near=[];
  const scat=Math.sin(Math.PI*seg(p,.12,.28))*40+Math.sin(Math.PI*seg(p,.46,.7))*60;
  const pulse=live?(.6+.4*Math.sin(time*3)):0;
  for(let i=0;i<N;i++){
@@ -257,13 +263,22 @@ function frame(now){
   if(bc<1&&ab<1){const w=Math.sin(time*1.2+i*.05)*4*(1-ab);x+=w*j[0];y+=w*j[1]}
   if(ab>0&&bc<1){y+=Math.sin(time*1.5+b[0]*.02+b[2]*.02)*14*ab*(1-bc)}
   let X=x*cy+z*sy,Z=-x*sy+z*cy,Y=y*cxr-Z*sxr;Z=y*sxr+Z*cxr;
-  const f=700/(700+Z),px=ox+X*f*sc,py=oy+Y*f*sc;
+  const f=700/(700+Z);let px=ox+X*f*sc,py=oy+Y*f*sc;
+  if(ring>.01){const ex=px-cxp,ey=py-cyp,d=Math.hypot(ex,ey);if(d<R&&d>.1){const k=(1-d/R)**2*9*ring;VX[i]+=ex/d*k;VY[i]+=ey/d*k}if(d<R*1.25&&near.length<60)near.push(px+DX[i],py+DY[i],d)}
+  for(const w of waves){const wr=(time-w.t)*700,ex=px-w.x,ey=py-w.y,d=Math.hypot(ex,ey);if(Math.abs(d-wr)<36&&d>.1){const k=7*(1-(time-w.t)/1.6);VX[i]+=ex/d*k;VY[i]+=ey/d*k}}
+  VX[i]+=-DX[i]*.06;VY[i]+=-DY[i]*.06;VX[i]*=.86;VY[i]*=.86;DX[i]+=VX[i];DY[i]+=VY[i];px+=DX[i];py+=DY[i];
+  const sp=Math.min(1,Math.hypot(VX[i],VY[i])/6);
   const depth=cl(.35+.65*(1-(Z+300)/600));
   const s=(hot[i]?2.4:1.6)*f*sc*1.2;
-  if(hot[i]){cx.fillStyle=`rgba(255,90,54,${.55+.45*depth})`}
+  if(hot[i]||sp>.35){cx.fillStyle=`rgba(255,${Math.round(90+120*(1-sp)*(hot[i]?0:1))},54,${.55+.45*depth})`}
   else{const l=live*(i<nOut?1:0);cx.fillStyle=l?`rgba(${Math.round(125+130*pulse*.5)},${Math.round(147+60*pulse*.5)},255,${.6+.4*depth})`:`rgba(150,170,255,${.25+.65*depth})`}
   cx.fillRect(px-s/2,py-s/2,s,s);
  }
+ if(ring>.01&&near.length){cx.save();cx.globalAlpha=ring;cx.lineWidth=1;for(let k=0;k<near.length;k+=3){const a=1-near[k+2]/(R*1.25);cx.strokeStyle=`rgba(125,147,255,${a*.55})`;cx.beginPath();cx.moveTo(cxp,cyp);cx.lineTo(near[k],near[k+1]);cx.stroke()}cx.restore()}
+ if(ring>.01){cx.save();cx.globalAlpha=ring;cx.strokeStyle='rgba(255,90,54,.9)';cx.lineWidth=1.5;cx.beginPath();cx.arc(cxp,cyp,14+Math.sin(time*4)*2,0,7);cx.stroke();cx.strokeStyle='rgba(125,147,255,.35)';cx.beginPath();cx.arc(cxp,cyp,R,0,7);cx.stroke();
+  cx.beginPath();cx.moveTo(cxp-26,cyp);cx.lineTo(cxp-18,cyp);cx.moveTo(cxp+18,cyp);cx.lineTo(cxp+26,cyp);cx.moveTo(cxp,cyp-26);cx.lineTo(cxp,cyp-18);cx.moveTo(cxp,cyp+18);cx.lineTo(cxp,cyp+26);cx.strokeStyle='rgba(255,90,54,.9)';cx.stroke();
+  if(!mob){cx.fillStyle='rgba(200,210,240,.7)';cx.font='500 12px Inter,sans-serif';cx.fillText(`x ${Math.round(cxp)}  y ${Math.round(cyp)}`,cxp+22,cyp+36)}cx.restore()}
+ for(const w of waves){const a=1-(time-w.t)/1.6;cx.strokeStyle=`rgba(255,90,54,${a*.8})`;cx.lineWidth=2;cx.beginPath();cx.arc(w.x,w.y,(time-w.t)*700,0,7);cx.stroke()}
  if(live>0){cx.save();cx.globalAlpha=live;const bx=ox-340*sc,by=oy-220*sc;cx.strokeStyle='rgba(61,90,254,.9)';cx.lineWidth=1.5;cx.shadowColor='#3d5afe';cx.shadowBlur=30*live;cx.strokeRect(bx,by,680*sc,440*sc);cx.restore();
   cx.save();cx.globalAlpha=live;cx.fillStyle='#3ddc84';cx.font=`600 ${Math.max(13,15*sc)}px Inter,sans-serif`;cx.fillText('● Yayında',ox+200*sc,oy-197*sc);cx.restore();}
  requestAnimationFrame(frame);
