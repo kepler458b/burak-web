@@ -19,6 +19,7 @@ h2{font-size:clamp(28px,4.4vw,48px);margin-bottom:28px}
 h3{font-size:18px;line-height:1.25}
 p{margin:0 0 12px;max-width:64ch}
 a{color:inherit}
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;opacity:0}
 .band{padding-block:clamp(56px,8vw,120px);padding-inline:max(5vw,16px);position:relative}
 .in{max-width:1240px;margin:0 auto}
 nav{position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:10;width:min(1240px,calc(100% - 24px));display:flex;align-items:center;gap:22px;padding:10px 12px 10px 20px;border:1px solid var(--line);border-radius:16px;background:#0b0e16b8;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
@@ -54,7 +55,7 @@ nav a.cta{background:var(--cob);color:#fff;padding:10px 16px;border-radius:10px;
 .rail div.on{color:#fff}
 .scroll-hint{position:absolute;right:max(5vw,16px);bottom:70px;font-size:13px;color:#8a93a8;writing-mode:vertical-rl}
 
-.mq{border-block:1px solid var(--line);overflow:hidden;white-space:nowrap;padding:18px 0;background:#0b0e16}
+.mq{border-block:1px solid var(--line);overflow:hidden;white-space:nowrap;padding:18px 0;background:#0b0e16b3;backdrop-filter:blur(2px)}
 .mq div{display:inline-flex;gap:48px;font:500 clamp(20px,3vw,32px) Unbounded,sans-serif;color:#ffffff30;animation:mq 30s linear infinite;padding-right:48px}
 .mq em{font-style:normal;color:var(--ink)}
 @keyframes mq{to{transform:translateX(-50%)}}
@@ -80,7 +81,7 @@ nav a.cta{background:var(--cob);color:#fff;padding:10px 16px;border-radius:10px;
 .small{font-size:14px;color:var(--mut);margin-top:18px}
 
 .work{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.w{border-radius:20px;overflow:hidden;border:1px solid var(--line);background:#0d1018}
+.w{border-radius:20px;overflow:hidden;border:1px solid var(--line);background:#0d1018d9}
 .w svg{display:block;width:100%;height:auto}
 .w div{padding:20px}
 .w p{color:var(--mut);font-size:15px;margin:8px 0 0}
@@ -93,7 +94,7 @@ summary::after{content:"+";color:var(--acc);font-size:22px;line-height:1}
 details[open] summary::after{content:"−"}
 details p{color:var(--mut);margin:12px 0 0}
 
-.contact{background:radial-gradient(ellipse at 80% 0%,#3d5afe40,transparent 60%),#0b0e16;border-top:1px solid var(--line)}
+.contact{background:radial-gradient(ellipse at 80% 0%,#3d5afe40,transparent 60%),#0b0e1680;border-top:1px solid var(--line)}
 .contact .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px}
 .contact p{color:#c3c9d8}
 form{display:grid;gap:12px;background:var(--glass);border:1px solid var(--line);border-radius:20px;padding:24px}
@@ -104,7 +105,7 @@ button{min-height:50px;border:0;border-radius:12px;background:var(--acc);color:#
 button:focus-visible{outline:2px solid #fff;outline-offset:3px}
 #ok{min-height:1.5em;color:#ffb8a6;margin:0}
 .links{display:flex;gap:18px;flex-wrap:wrap;margin-top:22px}
-footer{padding:22px max(5vw,16px);color:#7c849a;font-size:14px;border-top:1px solid var(--line);background:#0b0e16}
+footer{padding:22px max(5vw,16px);color:#7c849a;font-size:14px;border-top:1px solid var(--line);background:#0b0e16b3}
 @media(max-width:960px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.pk,.work,.contact .in{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:700px){nav a:not(.cta){display:none}.copy{top:auto;bottom:96px;transform:none}.copy>div{top:auto;bottom:0;transform:none}.copy p{font-size:16px}.scroll-hint{display:none}.rail div{font-size:12px}}
 @media(max-width:520px){.cards{grid-template-columns:minmax(0,1fr)}}
@@ -281,6 +282,43 @@ function frame(now){
 }
 function lerp(a,b,t){return a+(b-a)*t}
 requestAnimationFrame(frame);
+}
+
+/* full-page background field */
+{
+const rm=matchMedia('(prefers-reduced-motion: reduce)').matches,hero=document.getElementById('hero'),cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+const bg=document.createElement('canvas');bg.id='bg';bg.setAttribute('aria-hidden','true');document.body.prepend(bg);
+const g2=bg.getContext('2d');let BW=0,BH=0,M=0,F=[];
+const mk=()=>{const z=.25+Math.random()*.75;return{x:Math.random()*BW,y:Math.random()*BH*3,z,dx:0,dy:0,vx:0,vy:0,c:Math.random()<.09,s:Math.random()*6.28}};
+function bsize(){const d=Math.min(devicePixelRatio||1,2);BW=innerWidth;BH=innerHeight;bg.width=BW*d;bg.height=BH*d;g2.setTransform(d,0,0,d,0,0);M=Math.min(900,Math.round(BW*BH/1400));F=Array.from({length:M},mk)}
+bsize();addEventListener('resize',bsize);
+let qx=-9999,qy=-9999,on=0,qv=0,bw=[],bt=0,lt=performance.now();
+addEventListener('pointermove',e=>{qx=e.clientX;qy=e.clientY;on=1},{passive:true});
+document.addEventListener('pointerleave',()=>{on=0});
+document.addEventListener('pointerdown',e=>{if(e.target.closest('a,button,input,textarea,summary,label,nav,#hero'))return;bw.push({x:e.clientX,y:e.clientY,t:bt})});
+function bframe(now){
+ const dt=Math.min(50,now-lt);lt=now;if(!rm)bt+=dt/1000;
+ const he=hero.offsetTop+hero.offsetHeight,y=scrollY,op=cl((y+innerHeight-(he-innerHeight*.2))/(innerHeight*.6));
+ bg.style.opacity=op;qv+=(on-qv)*.1;
+ if(op>0){
+  g2.clearRect(0,0,BW,BH);bw=bw.filter(w=>bt-w.t<1.6);const R=150,T=BH*3;
+  for(const p of F){
+   if(!rm){p.x+=Math.sin(bt*.3+p.s)*.15*p.z;p.y-=.12*p.z}
+   const px0=((p.x%BW)+BW)%BW,py0=(((p.y-y*p.z*.5)%T)+T)%T-BH;
+   if(py0<-20||py0>BH+20){p.dx*=.9;p.dy*=.9;continue}
+   const ex=px0+p.dx-qx,ey=py0+p.dy-qy,d=Math.hypot(ex,ey);
+   if(qv>.01&&d<R&&d>.1){const k=(1-d/R)**2*6*qv*p.z;p.vx+=ex/d*k;p.vy+=ey/d*k}
+   for(const w of bw){const wr=(bt-w.t)*800,wx=px0-w.x,wy=py0-w.y,wd=Math.hypot(wx,wy);if(Math.abs(wd-wr)<40&&wd>.1){const k=6*(1-(bt-w.t)/1.6)*p.z;p.vx+=wx/wd*k;p.vy+=wy/wd*k}}
+   p.vx+=-p.dx*.05;p.vy+=-p.dy*.05;p.vx*=.87;p.vy*=.87;p.dx+=p.vx;p.dy+=p.vy;
+   const sp=Math.min(1,Math.hypot(p.vx,p.vy)/5),sz=(p.c?2.2:1.5)*(.6+p.z*.8),a=.25+.65*p.z;
+   g2.fillStyle=p.c||sp>.3?`rgba(255,90,54,${a})`:`rgba(150,170,255,${a})`;
+   g2.fillRect(px0+p.dx-sz/2,py0+p.dy-sz/2,sz,sz);
+  }
+  for(const w of bw){const a=1-(bt-w.t)/1.6;g2.strokeStyle=`rgba(255,90,54,${a*.6})`;g2.lineWidth=1.5;g2.beginPath();g2.arc(w.x,w.y,(bt-w.t)*800,0,7);g2.stroke()}
+ }
+ requestAnimationFrame(bframe);
+}
+requestAnimationFrame(bframe);
 }
 </script>
 </body>
