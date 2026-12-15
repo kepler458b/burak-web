@@ -83,8 +83,9 @@ nav a.cta{background:var(--cob);color:#fff;padding:10px 16px;border-radius:10px;
 .work{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .w{border-radius:20px;overflow:hidden;border:1px solid var(--line);background:#0d1018d9}
 .w svg{display:block;width:100%;height:auto}
-a.w{text-decoration:none;color:inherit;transition:transform .2s,border-color .2s}a.w:hover{transform:translateY(-4px);border-color:#3d5afe88}a.w:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
-.go{display:inline-block;margin-top:14px;font-weight:600;color:var(--cob2)}
+.w{transition:border-color .2s}.w:hover{border-color:#3d5afe88}
+.pv{position:relative;aspect-ratio:16/11;overflow:hidden;background:#fff;border-bottom:1px solid var(--line)}
+.pv iframe{position:absolute;top:0;left:0;width:1280px;height:880px;border:0;transform:scale(var(--s,.3));transform-origin:0 0;pointer-events:none}
 .sub{color:var(--mut);margin:-14px 0 28px}
 .w div{padding:20px}
 .w p{color:var(--mut);font-size:15px;margin:8px 0 0}
@@ -149,7 +150,7 @@ footer{padding:22px max(5vw,16px);color:#7c849a;font-size:14px;border-top:1px so
 </section>
 
 <section class="band" id="isler" style="padding-top:0">
- <div class="in"><h2>Demo siteler</h2><p class="sub">Hayali işletmeler için hazırladığım örnek siteler. Tıklayıp gezebilirsiniz.</p><div class="work" id="work"></div></div>
+ <div class="in"><h2>Demo siteler</h2><p class="sub">Hayali işletmeler için hazırladığım örnek tasarımlar. Üzerine gelince sayfa kayar.</p><div class="work" id="work"></div></div>
 </section>
 
 <section class="band" id="sss" style="padding-top:0">
@@ -194,7 +195,10 @@ $('pk').innerHTML=[
  ['Özel proje','Teklif ile','Menü, rezervasyon, online satış',['İhtiyaca göre sayfa','Online menü ya da katalog','Rezervasyon veya sipariş','Yönetim paneli'],0]
 ].map(([n,p,l,f,h])=>`<div class="card${h?' hi':''}"><span class="lbl">${l}</span><h3>${n}</h3><div class="pr">${p}</div><ul>${f.map(x=>`<li>${x}</li>`).join('')}</ul><a class="btn${h?'':' p'}" href="#iletisim"${h?' style="background:#fff;color:#1f2fa8;border-color:#fff"':''}>Bu paketi seç</a></div>`).join('');
 const pj=[['Kuaför','Lavin Saç Tasarım','Hizmetler, fiyatlar ve WhatsApp üzerinden randevu formu.','#ff5a36','/ornek/kuafor.html'],['Petshop','Pati Dostu Petshop','Ürün kategorileri, eve teslimat ve WhatsApp ile sipariş.','#3ddc84','/ornek/petshop.html'],['Fotoğraf stüdyosu','Işık Atölyesi Fotoğraf','Portfolyo galerisi, paketler ve tarih sorma formu.','#3d5afe','/ornek/fotograf.html']];
-$('work').innerHTML=pj.map(([t,h,d,c,u])=>`<a class="w" href="${u}" target="_blank" rel="noopener"><svg viewBox="0 0 320 190" aria-hidden="true"><defs><radialGradient id="g${t}" cx=".7" cy=".2" r=".9"><stop offset="0" stop-color="${c}" stop-opacity=".45"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></radialGradient></defs><rect width="320" height="190" fill="#0d1018"/><rect width="320" height="190" fill="url(#g${t})"/><rect x="40" y="30" width="240" height="140" rx="10" fill="#ffffff08" stroke="#ffffff26"/><circle cx="56" cy="44" r="3" fill="${c}"/><circle cx="66" cy="44" r="3" fill="#ffffff40"/><circle cx="76" cy="44" r="3" fill="#ffffff40"/><rect x="56" y="64" width="110" height="12" rx="6" fill="#fff"/><rect x="56" y="84" width="80" height="8" rx="4" fill="#ffffff55"/><rect x="56" y="104" width="54" height="18" rx="6" fill="${c}"/><rect x="186" y="62" width="78" height="92" rx="8" fill="${c}" opacity=".8"/><rect x="56" y="136" width="114" height="18" rx="5" fill="#ffffff14"/></svg><div><span class="lbl">${t}</span><h3 style="margin-top:6px">${h}</h3><p>${d}</p><span class="go">Demoyu aç →</span></div></a>`).join('');
+$('work').innerHTML=pj.map(([t,h,d,c,u])=>`<article class="w"><div class="pv"><iframe src="${u}" title="${h} önizleme" loading="lazy" tabindex="-1" aria-hidden="true" scrolling="no"></iframe></div><div><span class="lbl">${t}</span><h3 style="margin-top:6px">${h}</h3><p>${d}</p></div></article>`).join('');
+{const fit=()=>document.querySelectorAll('.pv').forEach(v=>v.style.setProperty('--s',v.clientWidth/1280));const ro=new ResizeObserver(fit);document.querySelectorAll('.pv').forEach(v=>ro.observe(v));
+ document.querySelectorAll('.w').forEach(w=>{const f=w.querySelector('iframe');let raf=0;const go=dir=>{cancelAnimationFrame(raf);const st=()=>{try{const win=f.contentWindow,max=win.document.documentElement.scrollHeight-win.innerHeight,y=win.scrollY+(dir>0?3:-12);win.scrollTo(0,Math.max(0,Math.min(max,y)));if(dir>0?y<max:y>0)raf=requestAnimationFrame(st)}catch(e){}};st()};
+  w.addEventListener('pointerenter',()=>go(1));w.addEventListener('pointerleave',()=>go(-1))})}
 $('faq').innerHTML=[
  ['Bir site ne kadar sürede hazır olur?','Tek sayfalık bir site genelde 1 hafta, birkaç sayfalık bir işletme sitesi 2 ila 3 hafta içinde yayında olur.'],
  ['Alan adı ve hosting işlerini siz mi hallediyorsunuz?','Evet. Size uygun alan adını ve hostingi birlikte seçiyor, kurulumu ben yapıyorum. Hepsi sizin adınıza kayıtlı olur. Alan adı ve hosting ücretleri paket fiyatına dahil değildir; yıllık olarak doğrudan sağlayıcıya ödenir.'],
