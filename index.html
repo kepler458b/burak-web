@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Burak web tasarım fütüristik</title>
+<meta name="claude:search" content="Fütüristik tarzda, koyu zeminli bir serbest web tasarımcısı sitesi taslağı. Açılışta binlerce parlak noktadan oluşan dönen bir küre, kaydırdıkça bir ızgaraya ve sonra bir web sitesi çerçevesine dönüşür. Altında cam efektli hizmet kartları, paketler, örnek işler, sık sorulan sorular ve teklif formu var.">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#07090e;--ink:#eef1f8;--mut:#9aa3b8;--cob:#3d5afe;--cob2:#7d93ff;--acc:#ff5a36;--line:#ffffff1a;--glass:#ffffff0a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Unbounded,system-ui,sans-serif;font-weight:700;line-height:1.05;margin:0;letter-spacing:-.01em}
+h2{font-size:clamp(28px,4.4vw,48px);margin-bottom:28px}
+h3{font-size:18px;line-height:1.25}
+p{margin:0 0 12px;max-width:64ch}
+a{color:inherit}
+.band{padding-block:clamp(56px,8vw,120px);padding-inline:max(5vw,16px);position:relative}
+.in{max-width:1240px;margin:0 auto}
+nav{position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:10;width:min(1240px,calc(100% - 24px));display:flex;align-items:center;gap:22px;padding:10px 12px 10px 20px;border:1px solid var(--line);border-radius:16px;background:#0b0e16b8;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+nav b{font:700 17px Unbounded,sans-serif;margin-right:auto}
+nav b i{font-style:normal;color:var(--acc)}
+nav a{text-decoration:none;color:#c9cfdd;font-size:15px;padding:8px 2px}
+nav a:hover,nav a:focus-visible{color:#fff}
+nav a.cta{background:var(--cob);color:#fff;padding:10px 16px;border-radius:10px;font-weight:600}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border-radius:12px;font-weight:600;text-decoration:none;border:1px solid #ffffff33;transition:transform .2s,box-shadow .2s}
+.btn.p{background:var(--cob);border-color:var(--cob);box-shadow:0 10px 40px -10px var(--cob)}
+.btn:hover{transform:translateY(-2px)}
+.btn:focus-visible,nav a:focus-visible,summary:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+
+#hero{height:520vh;position:relative}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+#cv{position:absolute;inset:0;width:100%;height:100%;display:block}
+.grid-bg{position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(ellipse at 50% 60%,#000 20%,transparent 75%);-webkit-mask-image:radial-gradient(ellipse at 50% 60%,#000 20%,transparent 75%);opacity:.5}
+.glow{position:absolute;width:60vmax;height:60vmax;right:-15vmax;top:-10vmax;background:radial-gradient(circle,#3d5afe33,transparent 60%)}
+.copy{position:absolute;left:max(5vw,16px);top:50%;transform:translateY(-50%);width:min(560px,calc(100% - 32px))}
+.copy>div{position:absolute;inset:auto 0 auto 0;top:0;transform:translateY(-50%);opacity:0;transition:opacity .5s,translate .5s;translate:0 16px;pointer-events:none}
+.copy>div.on{opacity:1;translate:0 0;pointer-events:auto}
+.pill{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--glass);border-radius:99px;padding:6px 14px;font-size:14px;color:#c9cfdd;margin-bottom:22px}
+.pill::before{content:"";width:8px;height:8px;border-radius:50%;background:#3ddc84;box-shadow:0 0 10px #3ddc84}
+.copy h1{font-size:clamp(34px,5.4vw,68px);margin-bottom:22px}
+.copy h1 span{display:block;color:transparent;-webkit-text-stroke:1.5px #eef1f8}
+.copy p{font-size:18px;color:#c3c9d8}
+.copy small{display:block;font:600 14px Inter,sans-serif;color:var(--acc);margin-bottom:12px}
+.copy h2{margin-bottom:16px}
+.rail{position:absolute;left:max(5vw,16px);right:max(5vw,16px);bottom:24px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.rail div{font-size:13px;color:#8a93a8}
+.rail div::before{content:"";display:block;height:3px;border-radius:2px;margin-bottom:8px;background:linear-gradient(90deg,var(--acc) var(--f,0%),#ffffff1f var(--f,0%))}
+.rail div.on{color:#fff}
+.scroll-hint{position:absolute;right:max(5vw,16px);bottom:70px;font-size:13px;color:#8a93a8;writing-mode:vertical-rl}
+
+.mq{border-block:1px solid var(--line);overflow:hidden;white-space:nowrap;padding:18px 0;background:#0b0e16}
+.mq div{display:inline-flex;gap:48px;font:500 clamp(20px,3vw,32px) Unbounded,sans-serif;color:#ffffff30;animation:mq 30s linear infinite;padding-right:48px}
+.mq em{font-style:normal;color:var(--ink)}
+@keyframes mq{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.mq div{animation:none}}
+
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.card{position:relative;border-radius:20px;padding:26px;background:var(--glass);border:1px solid var(--line);overflow:hidden;transition:border-color .3s}
+.card::after{content:"";position:absolute;inset:0;background:radial-gradient(400px circle at var(--x,50%) var(--y,0%),#3d5afe2e,transparent 45%);pointer-events:none}
+.card:hover{border-color:#3d5afe88}
+.card p{color:var(--mut);font-size:15px;margin-top:10px}
+.card svg{width:44px;height:44px;margin-bottom:22px}
+
+.pk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:stretch}
+.pk .card{display:flex;flex-direction:column;gap:14px;padding:30px}
+.pk .hi{background:linear-gradient(160deg,#3d5afe,#1f2fa8);border-color:transparent}
+.pk .hi p,.pk .hi li{color:#e3e8ff}
+.pk .pr{font:700 clamp(30px,3.6vw,42px) Unbounded,sans-serif}
+.pk ul{margin:0;padding:0;list-style:none;display:grid;gap:8px;flex:1;color:#c3c9d8}
+.pk li::before{content:"→ ";color:var(--acc)}
+.pk .hi li::before{color:#fff}
+.lbl{font-size:13px;font-weight:600;color:var(--acc)}
+.hi .lbl{color:#fff}
+.small{font-size:14px;color:var(--mut);margin-top:18px}
+
+.work{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.w{border-radius:20px;overflow:hidden;border:1px solid var(--line);background:#0d1018}
+.w svg{display:block;width:100%;height:auto}
+.w div{padding:20px}
+.w p{color:var(--mut);font-size:15px;margin:8px 0 0}
+
+.faq{max-width:860px}
+details{border-top:1px solid var(--line);padding:20px 0}
+details:last-child{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-weight:600;font-size:17px;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::after{content:"+";color:var(--acc);font-size:22px;line-height:1}
+details[open] summary::after{content:"−"}
+details p{color:var(--mut);margin:12px 0 0}
+
+.contact{background:radial-gradient(ellipse at 80% 0%,#3d5afe40,transparent 60%),#0b0e16;border-top:1px solid var(--line)}
+.contact .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px}
+.contact p{color:#c3c9d8}
+form{display:grid;gap:12px;background:var(--glass);border:1px solid var(--line);border-radius:20px;padding:24px}
+label{font-size:14px;color:#c3c9d8}
+input,textarea{width:100%;font:16px Inter,sans-serif;padding:13px 14px;border-radius:10px;border:1px solid #ffffff26;background:#00000040;color:#fff}
+input:focus-visible,textarea:focus-visible{outline:2px solid var(--cob2);outline-offset:1px}
+button{min-height:50px;border:0;border-radius:12px;background:var(--acc);color:#140602;font:600 16px Inter,sans-serif;cursor:pointer}
+button:focus-visible{outline:2px solid #fff;outline-offset:3px}
+#ok{min-height:1.5em;color:#ffb8a6;margin:0}
+.links{display:flex;gap:18px;flex-wrap:wrap;margin-top:22px}
+footer{padding:22px max(5vw,16px);color:#7c849a;font-size:14px;border-top:1px solid var(--line);background:#0b0e16}
+@media(max-width:960px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.pk,.work,.contact .in{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){nav a:not(.cta){display:none}.copy{top:auto;bottom:96px;transform:none}.copy>div{top:auto;bottom:0;transform:none}.copy p{font-size:16px}.scroll-hint{display:none}.rail div{font-size:12px}}
+@media(max-width:520px){.cards{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<nav><b>burak<i>.</i>web</b><a href="#hizmetler">Hizmetler</a><a href="#paketler">Paketler</a><a href="#isler">İşler</a><a href="#sss">SSS</a><a class="cta" href="#iletisim">Teklif al</a></nav>
+
+<section id="hero" aria-label="Giriş ve çalışma süreci">
+ <div class="stage">
+  <div class="grid-bg"></div><div class="glow"></div>
+  <canvas id="cv" aria-hidden="true"></canvas>
+  <div class="copy">
+   <div class="on" data-i="0">
+    <span class="pill">Yeni projelere açığım</span>
+    <h1>Geleceğin web sitesi <span>bugün yayında.</span></h1>
+    <p>Ben Burak. İşletmeler için hızlı, akıllı ve akılda kalan web siteleri tasarlayıp kuruyorum. Fikirden yayına, her adımda yanınızdayım.</p>
+    <div class="btns"><a class="btn p" href="#iletisim">Ücretsiz teklif al</a><a class="btn" href="#isler">İşleri gör</a></div>
+   </div>
+   <div data-i="1"><small>1. gün · Tanışma</small><h2>Her şey bir fikirle başlar.</h2><p>İşinizi, müşterilerinizi ve hedefinizi dinliyorum. Dağınık fikirler tek bir planda toplanıyor.</p></div>
+   <div data-i="2"><small>1. hafta · Tasarım</small><h2>Fikir düzene giriyor.</h2><p>Size özel bir tasarım sistemi kuruyorum: renkler, yazılar, sayfa düzeni. Her şey bir ızgaraya oturuyor.</p></div>
+   <div data-i="3"><small>2. hafta · Geliştirme</small><h2>Tasarım koda dönüşüyor.</h2><p>Siteyi kodluyor, içerikleri yerleştiriyor, her ekranda ve telefonda test ediyorum.</p></div>
+   <div data-i="4"><small>3. hafta · Yayın</small><h2>Siteniz yayında.</h2><p>Kendi alan adınızda, hızlı ve Google'da bulunur halde. Müşterileriniz artık sizi buluyor.</p><div class="btns"><a class="btn p" href="#iletisim">Projeni başlat</a></div></div>
+  </div>
+  <div class="rail" id="rail"><div>Tanışma</div><div>Tasarım</div><div>Geliştirme</div><div>Yayın</div></div>
+  <span class="scroll-hint">Kaydırın ↓</span>
+ </div>
+</section>
+
+<div class="mq" aria-hidden="true"><div id="mq"></div></div>
+
+<section class="band" id="hizmetler">
+ <div class="in"><h2>Neler yapıyorum?</h2><div class="cards" id="svc"></div></div>
+</section>
+
+<section class="band" id="paketler" style="padding-top:0">
+ <div class="in"><h2>Paketler</h2><div class="pk" id="pk"></div><p class="small">Bu bir taslak: fiyatlar ve örnek işler örnek içeriktir. Net teklifi kısa bir görüşmeden sonra veriyorum.</p></div>
+</section>
+
+<section class="band" id="isler" style="padding-top:0">
+ <div class="in"><h2>Örnek işler</h2><div class="work" id="work"></div></div>
+</section>
+
+<section class="band" id="sss" style="padding-top:0">
+ <div class="in faq"><h2>Sık sorulan sorular</h2><div id="faq"></div></div>
+</section>
+
+<section class="band contact" id="iletisim">
+ <div class="in">
+  <div>
+   <h2>Sıradaki site sizinki olsun.</h2>
+   <p>İşinizi kısaca yazın, 24 saat içinde ücretsiz bir teklifle döneyim.</p>
+   
+  </div>
+  <form id="f" name="teklif" method="POST" data-netlify="true" netlify-honeypot="bot">
+   <input type="hidden" name="form-name" value="teklif"><p hidden><label>Boş bırakın <input name="bot"></label></p>
+   <label for="ad">Adınız</label><input id="ad" name="ad" required autocomplete="name">
+   <label for="ep">E-posta</label><input id="ep" name="eposta" type="email" required autocomplete="email">
+   <label for="is">İşletmeniz</label><input id="is" name="isletme" autocomplete="organization">
+   <label for="msj">Nasıl bir site istiyorsunuz?</label><textarea id="msj" name="mesaj" rows="4" required></textarea>
+   <button type="submit">Teklif iste</button>
+   <p id="ok" role="status"></p>
+  </form>
+ </div>
+</section>
+<footer>© 2026 burak.web · Freelance web tasarım</footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const words=['Web tasarım','Hızlı siteler','Mobil uyum','Google görünürlüğü','Online menü','Teklif formu','Kurumsal e-posta'];
+$('mq').innerHTML=[...words,...words].map((w,i)=>i%2?`<span>${w}</span>`:`<em>${w}</em>`).join('<span>✦</span>');
+const ic=['<rect x="4" y="8" width="36" height="28" rx="4"/><path d="M4 15h36M10 11.5h2M15 11.5h2"/>','<path d="M22 4v8M22 32v8M4 22h8M32 22h8"/><circle cx="22" cy="22" r="9"/>','<circle cx="19" cy="19" r="12"/><path d="M28 28l11 11"/>','<path d="M8 22a14 14 0 0 1 24-10l4-4v12H24l5-5a9 9 0 1 0 2 9"/>'];
+$('svc').innerHTML=[
+ ['Web sitesi tasarımı','Markanıza özel, her ekranda kusursuz görünen modern tasarım.'],
+ ['Kurulum ve yayın','Alan adı, hosting ve kurumsal e-posta dahil uçtan uca kurulum.'],
+ ['Google\'da görünürlük','Temel SEO, Haritalar ve İşletme Profili ile bulunur olun.'],
+ ['Bakım ve destek','Güncellemeler ve değişiklikler sizin yerinize, hızlıca.']
+].map(([h,d],i)=>`<div class="card"><svg viewBox="0 0 44 44" fill="none" stroke="#7d93ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ic[i]}</svg><h3>${h}</h3><p>${d}</p></div>`).join('');
+$('pk').innerHTML=[
+ ['Başlangıç','7.500 ₺','Tek sayfalık tanıtım sitesi',['Tek sayfa, mobil uyumlu','WhatsApp ve arama butonu','Google Haritalar konumu','1 haftada teslim'],0],
+ ['İşletme','15.000 ₺','En çok tercih edilen',['5 sayfaya kadar','Teklif ve iletişim formu','Temel SEO ve hız ayarları','Kurumsal e-posta','1 ay ücretsiz destek'],1],
+ ['Özel proje','Teklif ile','Menü, rezervasyon, online satış',['İhtiyaca göre sayfa','Online menü ya da katalog','Rezervasyon veya sipariş','Yönetim paneli'],0]
+].map(([n,p,l,f,h])=>`<div class="card${h?' hi':''}"><span class="lbl">${l}</span><h3>${n}</h3><div class="pr">${p}</div><ul>${f.map(x=>`<li>${x}</li>`).join('')}</ul><a class="btn${h?'':' p'}" href="#iletisim"${h?' style="background:#fff;color:#1f2fa8;border-color:#fff"':''}>Bu paketi seç</a></div>`).join('');
+const pj=[['Kafe','Mahalle kafesi için menü sitesi','QR kodla açılan online menü, saatler ve konum.','#ff5a36'],['Ofis','Mimarlık ofisi tanıtım sitesi','Projeleri büyük görsellerle öne çıkaran hızlı bir site.','#3d5afe'],['Dükkân','Yerel fırın için sipariş sayfası','Pasta siparişi formu ve WhatsApp ile hızlı iletişim.','#3ddc84']];
+$('work').innerHTML=pj.map(([t,h,d,c])=>`<article class="w"><svg viewBox="0 0 320 190" aria-hidden="true"><defs><radialGradient id="g${t}" cx=".7" cy=".2" r=".9"><stop offset="0" stop-color="${c}" stop-opacity=".45"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></radialGradient></defs><rect width="320" height="190" fill="#0d1018"/><rect width="320" height="190" fill="url(#g${t})"/><rect x="40" y="30" width="240" height="140" rx="10" fill="#ffffff08" stroke="#ffffff26"/><circle cx="56" cy="44" r="3" fill="${c}"/><circle cx="66" cy="44" r="3" fill="#ffffff40"/><circle cx="76" cy="44" r="3" fill="#ffffff40"/><rect x="56" y="64" width="110" height="12" rx="6" fill="#fff"/><rect x="56" y="84" width="80" height="8" rx="4" fill="#ffffff55"/><rect x="56" y="104" width="54" height="18" rx="6" fill="${c}"/><rect x="186" y="62" width="78" height="92" rx="8" fill="${c}" opacity=".8"/><rect x="56" y="136" width="114" height="18" rx="5" fill="#ffffff14"/></svg><div><span class="lbl">${t}</span><h3 style="margin-top:6px">${h}</h3><p>${d}</p></div></article>`).join('');
+$('faq').innerHTML=[
+ ['Bir site ne kadar sürede hazır olur?','Tek sayfalık bir site genelde 1 hafta, birkaç sayfalık bir işletme sitesi 2 ila 3 hafta içinde yayında olur.'],
+ ['Alan adı ve hosting işlerini siz mi hallediyorsunuz?','Evet. Size uygun alan adını ve hostingi birlikte seçiyor, kurulumu ben yapıyorum. Hepsi sizin adınıza kayıtlı olur.'],
+ ['Sonradan değişiklik yapabilir miyim?','Elbette. Basit değişiklikleri kendiniz yapabileceğiniz şekilde kuruyorum, isterseniz aylık bakım ile ben de yapabilirim.'],
+ ['Ödeme nasıl oluyor?','Genelde yarısı başlarken, kalanı site yayına alınırken ödenir.']
+].map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('');
+document.addEventListener('pointermove',e=>{const c=e.target.closest&&e.target.closest('.card');if(!c)return;const r=c.getBoundingClientRect();c.style.setProperty('--x',e.clientX-r.left+'px');c.style.setProperty('--y',e.clientY-r.top+'px')});
+$('f').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,ok=$('ok'),b=f.querySelector('button');
+ if(location.protocol==='file:'||/claude|anthropic/.test(location.hostname)){ok.textContent='Bu önizlemede form gönderilmez; site yayına alınınca çalışacak.';return}
+ b.disabled=true;ok.textContent='Gönderiliyor…';
+ try{const r=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(f)).toString()});if(!r.ok)throw 0;f.reset();ok.textContent='Teşekkürler! Mesajınız ulaştı, en kısa sürede dönüş yapacağım.'}
+ catch{ok.textContent='Mesaj gönderilemedi, lütfen biraz sonra tekrar deneyin.'}finally{b.disabled=false}});
+
+/* particle morph */
+const cv=$('cv'),cx=cv.getContext('2d'),N=1600,hero=$('hero');
+const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const rnd=(a,b)=>a+Math.random()*(b-a);
+// shape A: sphere (fibonacci)
+const A=[],B=[],C=[];
+for(let i=0;i<N;i++){const y=1-2*(i+.5)/N,r=Math.sqrt(1-y*y),t=i*2.39996;A.push([Math.cos(t)*r*260,y*260,Math.sin(t)*r*260]);}
+// shape B: tilted grid plane
+const g=40;for(let i=0;i<N;i++){const gx=i%g,gz=Math.floor(i/g);B.push([(gx-(g-1)/2)*16,0,(gz-(N/g-1)/2)*16]);}
+// shape C: browser wireframe
+const segs=[];const R=(x,y,w,h)=>{segs.push([x,y,x+w,y],[x+w,y,x+w,y+h],[x+w,y+h,x,y+h],[x,y+h,x,y])};
+R(-340,-220,680,440);segs.push([-340,-186,340,-186]);
+R(-300,-150,300,120);R(30,-150,270,120);R(-300,-10,190,110);R(-95,-10,190,110);R(110,-10,190,110);R(-300,120,600,60);
+const fills=[[-280,-130,170,14],[-280,-104,220,8],[-280,-88,190,8],[-280,-62,80,22],[-280,20,120,10],[-75,20,120,10],[130,20,120,10],[-280,140,250,10]];
+const L=segs.map(s=>Math.hypot(s[2]-s[0],s[3]-s[1])),TL=L.reduce((a,b)=>a+b,0);
+const nOut=Math.floor(N*.72);
+for(let i=0;i<nOut;i++){let d=i/nOut*TL,k=0;while(d>L[k]){d-=L[k];k++}const s=segs[k],t=d/L[k];C.push([s[0]+(s[2]-s[0])*t,s[1]+(s[3]-s[1])*t,0])}
+for(let i=nOut;i<N;i++){const f=fills[i%fills.length];C.push([f[0]+Math.random()*f[2],f[1]+Math.random()*f[3],0])}
+const dots=[[-322,-203],[-308,-203],[-294,-203]];dots.forEach((d,j)=>{C[j]=[d[0],d[1],0]});
+const hot=new Uint8Array(N);for(let i=0;i<N;i++)hot[i]=Math.random()<.08?1:0;
+const jit=A.map(()=>[rnd(-1,1),rnd(-1,1),rnd(-1,1)]);
+let W=0,H=0,dpr=1,mx=0,my=0,tmx=0,tmy=0,P=0,cur=-1;
+function size(){dpr=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0)}
+addEventListener('resize',size);size();
+addEventListener('pointermove',e=>{tmx=e.clientX/innerWidth-.5;tmy=e.clientY/innerHeight-.5},{passive:true});
+const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),seg=(p,a,b)=>cl((p-a)/(b-a)),ez=t=>t<.5?4*t*t*t:1-((-2*t+2)**3)/2;
+const caps=[...document.querySelectorAll('.copy>div')],rail=[...$('rail').children];
+function prog(){const t=hero.offsetHeight-innerHeight;P=cl(-hero.getBoundingClientRect().top/Math.max(t,1));
+ const i=P<.1?0:P<.32?1:P<.58?2:P<.84?3:4;
+ if(i!==cur){cur=i;caps.forEach(c=>c.classList.toggle('on',+c.dataset.i===i))}
+ const st=[[.1,.32],[.32,.58],[.58,.84],[.84,1]];rail.forEach((r,k)=>{r.style.setProperty('--f',seg(P,...st[k])*100+'%');r.classList.toggle('on',k===i-1)});
+}
+addEventListener('scroll',prog,{passive:true});prog();
+let time=0,last=performance.now();
+function frame(now){
+ const dt=Math.min(50,now-last);last=now;if(!rm)time+=dt/1000;
+ mx+=(tmx-mx)*.05;my+=(tmy-my)*.05;
+ const p=P,ab=ez(seg(p,.12,.28)),bc=ez(seg(p,.46,.7)),live=seg(p,.86,.97);
+ const mob=W<700,sc=Math.min(W/(mob?760:1600),H/820)*(mob?1.05:1.05);
+ const ox=mob?W/2:W*.67,oy=mob?H*.38:H*.5;
+ // rotation: sphere spins, grid tilts, browser faces front
+ const spin=time*.25*(1-bc);
+ const ry=(spin+mx*.6)*(1-bc)+mx*.25*bc, rx=lerp(lerp(.25+my*.3,1.05,ab),my*.15,bc);
+ const cy=Math.cos(ry),sy=Math.sin(ry),cxr=Math.cos(rx),sxr=Math.sin(rx);
+ cx.clearRect(0,0,W,H);
+ const scat=Math.sin(Math.PI*seg(p,.12,.28))*40+Math.sin(Math.PI*seg(p,.46,.7))*60;
+ const pulse=live?(.6+.4*Math.sin(time*3)):0;
+ for(let i=0;i<N;i++){
+  const a=A[i],b=B[i],c=C[i],j=jit[i];
+  let x=lerp(lerp(a[0],b[0],ab),c[0],bc)+j[0]*scat,y=lerp(lerp(a[1],b[1],ab),c[1],bc)+j[1]*scat,z=lerp(lerp(a[2],b[2],ab),c[2],bc)+j[2]*scat;
+  if(bc<1&&ab<1){const w=Math.sin(time*1.2+i*.05)*4*(1-ab);x+=w*j[0];y+=w*j[1]}
+  if(ab>0&&bc<1){y+=Math.sin(time*1.5+b[0]*.02+b[2]*.02)*14*ab*(1-bc)}
+  let X=x*cy+z*sy,Z=-x*sy+z*cy,Y=y*cxr-Z*sxr;Z=y*sxr+Z*cxr;
+  const f=700/(700+Z),px=ox+X*f*sc,py=oy+Y*f*sc;
+  const depth=cl(.35+.65*(1-(Z+300)/600));
+  const s=(hot[i]?2.4:1.6)*f*sc*1.2;
+  if(hot[i]){cx.fillStyle=`rgba(255,90,54,${.55+.45*depth})`}
+  else{const l=live*(i<nOut?1:0);cx.fillStyle=l?`rgba(${Math.round(125+130*pulse*.5)},${Math.round(147+60*pulse*.5)},255,${.6+.4*depth})`:`rgba(150,170,255,${.25+.65*depth})`}
+  cx.fillRect(px-s/2,py-s/2,s,s);
+ }
+ if(live>0){cx.save();cx.globalAlpha=live;const bx=ox-340*sc,by=oy-220*sc;cx.strokeStyle='rgba(61,90,254,.9)';cx.lineWidth=1.5;cx.shadowColor='#3d5afe';cx.shadowBlur=30*live;cx.strokeRect(bx,by,680*sc,440*sc);cx.restore();
+  cx.save();cx.globalAlpha=live;cx.fillStyle='#3ddc84';cx.font=`600 ${Math.max(13,15*sc)}px Inter,sans-serif`;cx.fillText('● Yayında',ox+200*sc,oy-197*sc);cx.restore();}
+ requestAnimationFrame(frame);
+}
+function lerp(a,b,t){return a+(b-a)*t}
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
