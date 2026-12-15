@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pati Dostu Petshop | Kadıköy Petshop</title>
+<meta name="description" content="Pati Dostu Petshop – Kadıköy, İstanbul. Kedi, köpek, kuş ve akvaryum ürünleri. Mama siparişi ve eve teslimat.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ana:#2f8f83;--ana-koyu:#1f6159;--krem:#fbf7f1;--murekkep:#1f2421;--gri:#5d6661;--cizgi:#e8e1d6}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;color:var(--murekkep);background:var(--krem);line-height:1.6}
+a{color:inherit}
+.kap{max-width:1120px;margin:0 auto;padding:0 24px}
+.demo-bant{background:var(--murekkep);color:#fff;font-size:13px;text-align:center;padding:8px 16px}
+.demo-bant b{color:#ffd88a}
+header{position:sticky;top:0;z-index:20;background:rgba(251,247,241,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--cizgi)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{display:flex;align-items:center;gap:10px;font-family:Fraunces,serif;font-weight:800;font-size:20px;text-decoration:none}
+.logo svg{width:34px;height:34px;flex:none}
+.nav ul{display:flex;gap:28px;list-style:none;font-size:15px;font-weight:500}
+.nav ul a{text-decoration:none;color:var(--gri)}
+.nav ul a:hover{color:var(--murekkep)}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--ana);color:#fff;text-decoration:none;font-weight:600;padding:12px 22px;border-radius:999px;transition:.2s;border:0;font-size:15px}
+.btn:hover{background:var(--ana-koyu);transform:translateY(-1px)}
+.btn.hafif{background:#fff;color:var(--murekkep);border:1.5px solid var(--cizgi)}
+.btn.hafif:hover{border-color:var(--murekkep)}
+.hero{padding:72px 0 64px;display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
+.etiket{display:inline-block;font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--ana-koyu);background:color-mix(in srgb,var(--ana) 14%,#fff);padding:6px 12px;border-radius:999px;margin-bottom:20px}
+h1{font-family:Fraunces,serif;font-weight:800;font-size:clamp(38px,5.4vw,62px);line-height:1.05;letter-spacing:-.02em;margin-bottom:20px}
+h1 em{font-style:normal;color:var(--ana)}
+.hero p.alt{font-size:18px;color:var(--gri);max-width:520px;margin-bottom:30px}
+.hero .butonlar{display:flex;gap:12px;flex-wrap:wrap}
+.puan{display:flex;align-items:center;gap:12px;margin-top:32px;font-size:14px;color:var(--gri)}
+.yildiz{color:#e8a317;font-size:18px;letter-spacing:2px}
+.puan b{color:var(--murekkep);font-size:16px}
+.gorsel{aspect-ratio:1/1.05;border-radius:36px;background:var(--ana);position:relative;overflow:hidden;display:grid;place-items:center}
+.gorsel::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 25% 20%,rgba(255,255,255,.35),transparent 45%),radial-gradient(circle at 80% 90%,rgba(0,0,0,.18),transparent 50%)}
+.gorsel svg{width:72%;position:relative}
+.rozet{position:absolute;background:#fff;border-radius:18px;padding:12px 16px;font-size:13px;font-weight:600;box-shadow:0 10px 30px rgba(0,0,0,.12);display:flex;align-items:center;gap:8px}
+.rozet.r1{left:16px;bottom:16%}.rozet.r2{right:16px;top:10%}
+section{padding:80px 0}
+.baslik{max-width:620px;margin-bottom:44px}
+h2{font-family:Fraunces,serif;font-weight:800;font-size:clamp(30px,3.6vw,42px);line-height:1.12;letter-spacing:-.015em;margin-bottom:12px}
+.baslik p{color:var(--gri);font-size:17px}
+.kategoriler{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.kart{background:#fff;border:1px solid var(--cizgi);border-radius:24px;padding:28px 24px;transition:.2s}
+.kart:hover{transform:translateY(-4px);box-shadow:0 14px 34px rgba(31,36,33,.08)}
+.kart .ikon{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;background:color-mix(in srgb,var(--ana) 13%,#fff);margin-bottom:18px}
+.kart .ikon svg{width:30px;height:30px;stroke:var(--ana-koyu)}
+.kart h3{font-size:18px;margin-bottom:6px}
+.kart p{font-size:14.5px;color:var(--gri)}
+.koyu{background:var(--murekkep);color:#fff}
+.koyu .baslik p{color:#b9c0bb}
+.hizmetler{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.hizmet{border:1px solid rgba(255,255,255,.14);border-radius:24px;padding:30px}
+.hizmet .no{font-family:Fraunces,serif;font-size:15px;color:var(--ana);font-weight:800;margin-bottom:14px}
+.hizmet h3{font-size:20px;margin-bottom:8px}
+.hizmet p{color:#b9c0bb;font-size:15px}
+.siparis{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.adimlar{list-style:none;counter-reset:a}
+.adimlar li{counter-increment:a;display:flex;gap:16px;padding:18px 0;border-bottom:1px solid var(--cizgi)}
+.adimlar li::before{content:counter(a);flex:none;width:34px;height:34px;border-radius:50%;background:var(--ana);color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px}
+.adimlar b{display:block}
+.adimlar span{color:var(--gri);font-size:15px}
+.wp-kart{background:#fff;border:1px solid var(--cizgi);border-radius:28px;padding:32px}
+.wp-kart h3{font-family:Fraunces,serif;font-size:24px;margin-bottom:8px}
+.wp-kart p{color:var(--gri);margin-bottom:20px}
+.wp-kart label{display:block;font-size:13px;font-weight:600;margin:14px 0 6px}
+.wp-kart input,.wp-kart select,.wp-kart textarea{width:100%;border:1.5px solid var(--cizgi);border-radius:12px;padding:12px 14px;font:inherit;background:var(--krem)}
+.wp-kart textarea{min-height:84px;resize:vertical}
+.wp-kart .btn{width:100%;justify-content:center;margin-top:20px;background:#25d366}
+.wp-kart .btn:hover{background:#1da851}
+.iletisim{display:grid;grid-template-columns:1fr 1.2fr;gap:32px}
+.bilgi{background:#fff;border:1px solid var(--cizgi);border-radius:28px;padding:32px}
+.bilgi h3{font-size:14px;text-transform:uppercase;letter-spacing:.06em;color:var(--gri);margin:22px 0 8px}
+.bilgi h3:first-child{margin-top:0}
+.saatler{width:100%;border-collapse:collapse;font-size:15px}
+.saatler td{padding:5px 0;border-bottom:1px dashed var(--cizgi)}
+.saatler td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.saatler tr.bugun td{font-weight:700;color:var(--ana-koyu)}
+.harita{border-radius:28px;overflow:hidden;border:1px solid var(--cizgi);min-height:420px}
+.harita iframe{width:100%;height:100%;min-height:420px;border:0}
+footer{padding:40px 0 100px;border-top:1px solid var(--cizgi);font-size:14px;color:var(--gri)}
+footer .kap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.yuzen{position:fixed;right:20px;bottom:20px;z-index:30;width:60px;height:60px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 10px 28px rgba(37,211,102,.45)}
+.yuzen svg{width:30px;height:30px;fill:#fff}
+@media(max-width:900px){.hero,.siparis,.iletisim{grid-template-columns:1fr}.kategoriler{grid-template-columns:1fr 1fr}.hizmetler{grid-template-columns:1fr}.nav ul{display:none}.gorsel{max-width:420px}.hero{padding-top:40px}section{padding:60px 0}}
+</style>
+</head>
+<body>
+<div class="demo-bant">Bu sayfa <b>hayali bir işletme</b> için hazırlanmış <b>örnek</b> bir tasarımdır. Tasarım: <a href="/" style="color:inherit">Burak Akdeniz</a></div>
+
+<header><div class="kap nav">
+  <a class="logo" href="#"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="32" fill="var(--ana)"/><g fill="#fff"><ellipse cx="32" cy="40" rx="11" ry="9"/><ellipse cx="19" cy="28" rx="4.5" ry="6"/><ellipse cx="45" cy="28" rx="4.5" ry="6"/><ellipse cx="26" cy="19" rx="4.5" ry="6"/><ellipse cx="38" cy="19" rx="4.5" ry="6"/></g></svg>Pati Dostu</a>
+  <ul><li><a href="#urunler">Ürünler</a></li><li><a href="#hizmetler">Hizmetler</a></li><li><a href="#siparis">Sipariş</a></li><li><a href="#iletisim">İletişim</a></li></ul>
+  <a class="btn" href="#iletisim">📞 Hemen Ara</a>
+</div></header>
+
+<main>
+<div class="kap hero">
+  <div>
+    <span class="etiket">Kadıköy · İstanbul</span>
+    <h1>Pati Dostu Petshop:<br>patili dostlarınız için <em>her şey</em> burada.</h1>
+    <p class="alt">Mama, kum, oyuncak ve bakım ürünleri; uzman tavsiyesiyle, güler yüzle. Siparişinizi WhatsApp'tan verin, kapınıza getirelim.</p>
+    <div class="butonlar">
+      <a class="btn" href="#siparis">Mama siparişi ver</a>
+      <a class="btn hafif" href="https://www.google.com/maps/search/?api=1&query=Moda%2C%20Kad%C4%B1k%C3%B6y" target="_blank" rel="noopener">📍 Yol tarifi al</a>
+    </div>
+  </div>
+  <div class="gorsel">
+    <svg viewBox="0 0 300 300" fill="none"><g stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M70 230c0-55 25-95 70-95s65 35 65 95"/><path d="M95 140l-20-58 48 34M175 136l22-56-46 36"/><circle cx="118" cy="168" r="5" fill="#fff"/><circle cx="160" cy="168" r="5" fill="#fff"/><path d="M132 190q8 8 16 0"/><path d="M205 230c25 0 40-20 30-45"/></g><g fill="#fff" opacity=".9"><ellipse cx="236" cy="96" rx="14" ry="11"/><ellipse cx="222" cy="78" rx="5" ry="7"/><ellipse cx="250" cy="78" rx="5" ry="7"/><ellipse cx="214" cy="92" rx="4.5" ry="6"/><ellipse cx="258" cy="92" rx="4.5" ry="6"/></g></svg>
+    <div class="rozet r1">🚚 Eve teslimat</div>
+    <div class="rozet r2">✅ Orijinal ürün</div>
+  </div>
+</div>
+
+<section id="urunler"><div class="kap">
+  <div class="baslik"><h2>Her dost için doğru ürün</h2><p>Kediden akvaryuma, aradığınız markaları ve ihtiyaçları tek yerde topluyoruz.</p></div>
+  <div class="kategoriler">
+    <div class="kart"><div class="ikon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20c0-6 3-10 8-10s8 4 8 10"/><path d="M6 11L5 4l5 4M18 11l1-7-5 4"/></svg></div><h3>Kedi</h3><p>Kuru ve yaş mama, kum, tırmalama, oyuncak.</p></div>
+    <div class="kart"><div class="ikon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9c0-3 2-5 4-5l2 2h2l2-2c2 0 4 2 4 5v4a7 7 0 0 1-14 0z"/><path d="M10 14h4"/></svg></div><h3>Köpek</h3><p>Mama, ödül, tasma, yatak ve bakım ürünleri.</p></div>
+    <div class="kart"><div class="ikon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 7a4 4 0 0 0-8 2v5l-4 5h11a5 5 0 0 0 5-5V9l2-2z"/><circle cx="15" cy="8" r=".6" fill="currentColor"/></svg></div><h3>Kuş</h3><p>Yem, kafes, kum ve vitamin takviyeleri.</p></div>
+    <div class="kart"><div class="ikon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12c3-5 9-6 13-3l5-3v12l-5-3c-4 3-10 2-13-3z"/><circle cx="8" cy="11" r=".6" fill="currentColor"/></svg></div><h3>Akvaryum</h3><p>Balık yemi, filtre, dekor ve su bakım ürünleri.</p></div>
+  </div>
+</div></section>
+
+<section id="hizmetler" class="koyu"><div class="kap">
+  <div class="baslik"><h2>Sadece ürün değil, ilgi de veriyoruz</h2><p>Kadıköy'deki komşularımızın tercih ettiği mahalle petshop'u.</p></div>
+  <div class="hizmetler">
+    <div class="hizmet"><div class="no">01</div><h3>Eve teslimat</h3><p>Ağır mama ve kum paketlerini taşımakla uğraşmayın; siparişiniz kapınıza gelsin.</p></div>
+    <div class="hizmet"><div class="no">02</div><h3>Doğru mama tavsiyesi</h3><p>Yaş, kilo ve hassasiyete göre dostunuza en uygun mamayı birlikte seçelim.</p></div>
+    <div class="hizmet"><div class="no">03</div><h3>Ürün tedariki</h3><p>Rafta olmayan ürünü sizin için getirtelim, hazır olunca haber verelim.</p></div>
+  </div>
+</div></section>
+
+<section id="siparis"><div class="kap siparis">
+  <div>
+    <div class="baslik" style="margin-bottom:20px"><h2>3 adımda mama siparişi</h2><p>Uygulama yok, üyelik yok. Bir mesajla tamam.</p></div>
+    <ol class="adimlar">
+      <li><div><b>Ürünü yazın</b><span>Marka ve paket boyutu yeterli.</span></div></li>
+      <li><div><b>Adresinizi paylaşın</b><span>Kadıköy ve çevresine teslimat.</span></div></li>
+      <li><div><b>Kapıda teslim alın</b><span>Fiyatı ve teslim saatini size hemen bildiriyoruz.</span></div></li>
+    </ol>
+  </div>
+  <form class="wp-kart" onsubmit="event.preventDefault();siparisGonder(this)">
+    <h3>WhatsApp ile sipariş</h3>
+    <p>Formu doldurun, mesajınız WhatsApp'ta hazır açılsın.</p>
+    <label for="dost">Dostunuz</label>
+    <select id="dost" name="dost"><option>Kedi</option><option>Köpek</option><option>Kuş</option><option>Balık</option><option>Diğer</option></select>
+    <label for="urun">İstediğiniz ürün</label>
+    <textarea id="urun" name="urun" placeholder="Örn. 15 kg kısırlaştırılmış kedi maması" required></textarea>
+    <label for="mah">Mahalle</label>
+    <input id="mah" name="mah" placeholder="Örn. Bahariye">
+    <button class="btn" type="submit">WhatsApp'ta gönder</button>
+  </form>
+</div></section>
+
+<section id="iletisim"><div class="kap">
+  <div class="baslik"><h2>Bizi ziyaret edin</h2><p>Bahariye Cd. (örnek adres), Kadıköy/İstanbul</p></div>
+  <div class="iletisim">
+    <div class="bilgi">
+      <h3>Telefon</h3><p><a href="#iletisim" style="font-size:20px;font-weight:600;text-decoration:none">0 (216) 000 00 00</a></p>
+      <h3>Çalışma saatleri</h3><table class="saatler"><tr><td>Pazartesi – Cumartesi</td><td>09:30 – 20:00</td></tr><tr><td>Pazar</td><td>11:00 – 18:00</td></tr></table>
+      <h3>Adres</h3><p>Bahariye Cd. (örnek adres), Kadıköy/İstanbul</p>
+      <p style="margin-top:18px"><a class="btn hafif" href="https://www.google.com/maps/search/?api=1&query=Moda%2C%20Kad%C4%B1k%C3%B6y" target="_blank" rel="noopener">Google Haritalar'da aç</a></p>
+    </div>
+    <div class="harita"><iframe loading="lazy" title="Harita" src="https://maps.google.com/maps?q=Moda%2C%20Kad%C4%B1k%C3%B6y&z=16&output=embed"></iframe></div>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="kap"><span>© 2026 Pati Dostu Petshop · Kadıköy, İstanbul</span><span>Demo tasarım: Burak Akdeniz</span></div></footer>
+<a class="yuzen" href="https://wa.me/" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 32 32"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.7a10.6 10.6 0 0 1-5.4-1.5l-.4-.2-3.9 1 1-3.8-.2-.4A10.7 10.7 0 1 1 16 26.7zm5.9-8c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.8 8.8 0 0 1-4.4-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.7 3.7 0 0 0-1.1 2.7 6.5 6.5 0 0 0 1.3 3.4 14.6 14.6 0 0 0 5.6 5c2.1.9 2.9 1 4 .8a3.4 3.4 0 0 0 2.2-1.6 2.8 2.8 0 0 0 .2-1.6c-.1-.2-.3-.3-.6-.4z"/></svg></a>
+<script>
+function siparisGonder(f){
+  var m="Merhaba Pati Dostu Petshop, sipariş vermek istiyorum.\nDostum: "+f.dost.value+"\nÜrün: "+f.urun.value+(f.mah.value?"\nMahalle: "+f.mah.value:"");
+  window.open("https://wa.me/?text="+encodeURIComponent(m),"_blank");
+}
+try{var g=(new Date().getDay()+6)%7;var r=document.querySelectorAll(".saatler tr")[g];if(r)r.className="bugun";}catch(e){}
+</script>
+</body>
+</html>
