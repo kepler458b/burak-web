@@ -87,6 +87,28 @@ nav a.cta{background:var(--cob);color:#fff;padding:10px 16px;border-radius:10px;
 .pv{position:relative;aspect-ratio:16/11;overflow:hidden;background:#fff;border-bottom:1px solid var(--line)}
 .pv iframe{position:absolute;top:0;left:0;width:1280px;height:880px;border:0;transform:scale(var(--s,.3));transform-origin:0 0;pointer-events:none}
 .sub{color:var(--mut);margin:-14px 0 28px}
+.refs{display:grid;gap:clamp(56px,8vw,110px)}
+.ref{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.ref.rev .dev{order:2}
+.dev{position:relative;padding:0 6% 8% 0}
+.dev::before{content:"";position:absolute;inset:10% 10% 0 10%;background:radial-gradient(closest-side,var(--c),transparent);opacity:.45;filter:blur(40px);z-index:-1}
+.lap{border-radius:14px;overflow:hidden;border:1px solid #ffffff2a;background:#0d1018;box-shadow:0 30px 80px -20px #000}
+.bar{display:flex;align-items:center;gap:6px;padding:10px 14px;background:#151924;border-bottom:1px solid #ffffff14}
+.bar i{width:10px;height:10px;border-radius:50%;background:#ffffff26}.bar i:first-child{background:#ff5f57}.bar i:nth-child(2){background:#febc2e}.bar i:nth-child(3){background:#28c840}
+.bar span{margin-left:12px;font-size:12px;color:#8a93a8;background:#0b0e16;border-radius:6px;padding:3px 12px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.scr{position:relative;overflow:hidden;background:#fff}
+.lap .scr{aspect-ratio:16/10}
+.ph{position:absolute;right:0;bottom:0;width:23%;border-radius:22px;padding:7px;background:#0b0e16;border:1px solid #ffffff33;box-shadow:0 20px 50px -10px #000}
+.ph .scr{aspect-ratio:9/19;border-radius:16px}
+.scr iframe{position:absolute;top:0;left:0;border:0;transform:scale(var(--s,.3));transform-origin:0 0;pointer-events:none}
+.lap iframe{width:1280px;height:800px}.ph iframe{width:390px;height:823px}
+.txt h3{font-size:clamp(24px,3vw,34px);margin:8px 0 14px}
+.txt p{color:#c3c9d8}
+.txt ul{list-style:none;padding:0;margin:18px 0 22px;display:grid;gap:8px;color:#c3c9d8}
+.txt li::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--c);margin-right:10px;vertical-align:1px}
+.tag{display:inline-block;font-size:13px;color:#8a93a8;border:1px solid var(--line);border-radius:99px;padding:5px 12px}
+@media(max-width:860px){.ref{grid-template-columns:minmax(0,1fr)}.ref.rev .dev{order:0}}
+
 .w div{padding:20px}
 .w p{color:var(--mut);font-size:15px;margin:8px 0 0}
 
@@ -116,7 +138,7 @@ footer{padding:22px max(5vw,16px);color:#7c849a;font-size:14px;border-top:1px so
 </style>
 </head>
 <body>
-<nav><b>Burak Akdeniz<i>.</i></b><a href="#hizmetler">Hizmetler</a><a href="#paketler">Paketler</a><a href="#isler">Demolar</a><a href="#sss">SSS</a><a class="cta" href="#iletisim">Teklif al</a></nav>
+<nav><b>Burak Akdeniz<i>.</i></b><a href="#hizmetler">Hizmetler</a><a href="#paketler">Paketler</a><a href="#isler">Çalışmalar</a><a href="#sss">SSS</a><a class="cta" href="#iletisim">Teklif al</a></nav>
 
 <section id="hero" aria-label="Giriş ve çalışma süreci">
  <div class="stage">
@@ -127,7 +149,7 @@ footer{padding:22px max(5vw,16px);color:#7c849a;font-size:14px;border-top:1px so
     <span class="pill">Yeni projelere açığım</span>
     <h1>Geleceğin web sitesi <span>bugün yayında.</span></h1>
     <p>Ben Burak. İşletmeler için hızlı, akıllı ve akılda kalan web siteleri tasarlayıp kuruyorum. Fikirden yayına, her adımda yanınızdayım.</p>
-    <div class="btns"><a class="btn p" href="#iletisim">Ücretsiz teklif al</a><a class="btn" href="#isler">Demoları gör</a></div>
+    <div class="btns"><a class="btn p" href="#iletisim">Ücretsiz teklif al</a><a class="btn" href="#isler">Çalışmaları gör</a></div>
    </div>
    <div data-i="1"><small>1. gün · Tanışma</small><h2>Her şey bir fikirle başlar.</h2><p>İşinizi, müşterilerinizi ve hedefinizi dinliyorum. Dağınık fikirler tek bir planda toplanıyor.</p></div>
    <div data-i="2"><small>1. hafta · Tasarım</small><h2>Fikir düzene giriyor.</h2><p>Size özel bir tasarım sistemi kuruyorum: renkler, yazılar, sayfa düzeni. Her şey bir ızgaraya oturuyor.</p></div>
@@ -150,7 +172,7 @@ footer{padding:22px max(5vw,16px);color:#7c849a;font-size:14px;border-top:1px so
 </section>
 
 <section class="band" id="isler" style="padding-top:0">
- <div class="in"><h2>Demo siteler</h2><p class="sub">Hayali işletmeler için hazırladığım örnek tasarımlar. Üzerine gelince sayfa kayar.</p><div class="work" id="work"></div></div>
+ <div class="in"><h2>Örnek çalışmalar</h2><p class="sub">Farklı sektörler için hazırladığım örnek siteler. İşletme isimleri hayalidir. Üzerine gelince sayfalar kayar.</p><div class="refs" id="work"></div></div>
 </section>
 
 <section class="band" id="sss" style="padding-top:0">
@@ -194,10 +216,16 @@ $('pk').innerHTML=[
  ['İşletme','17.500 ₺','En çok tercih edilen',['5 sayfaya kadar','Teklif ve iletişim formu','Temel SEO ve hız ayarları','Kurumsal e-posta','1 ay ücretsiz destek'],1],
  ['Özel proje','Teklif ile','Menü, rezervasyon, online satış',['İhtiyaca göre sayfa','Online menü ya da katalog','Rezervasyon veya sipariş','Yönetim paneli'],0]
 ].map(([n,p,l,f,h])=>`<div class="card${h?' hi':''}"><span class="lbl">${l}</span><h3>${n}</h3><div class="pr">${p}</div><ul>${f.map(x=>`<li>${x}</li>`).join('')}</ul><a class="btn${h?'':' p'}" href="#iletisim"${h?' style="background:#fff;color:#1f2fa8;border-color:#fff"':''}>Bu paketi seç</a></div>`).join('');
-const pj=[['Kuaför','Lavin Saç Tasarım','Hizmetler, fiyatlar ve WhatsApp üzerinden randevu formu.','#ff5a36','/ornek/kuafor.html'],['Petshop','Pati Dostu Petshop','Ürün kategorileri, eve teslimat ve WhatsApp ile sipariş.','#3ddc84','/ornek/petshop.html'],['Fotoğraf stüdyosu','Işık Atölyesi Fotoğraf','Portfolyo galerisi, paketler ve tarih sorma formu.','#3d5afe','/ornek/fotograf.html']];
-$('work').innerHTML=pj.map(([t,h,d,c,u])=>`<article class="w"><div class="pv"><iframe src="${u}" title="${h} önizleme" loading="lazy" tabindex="-1" aria-hidden="true" scrolling="no"></iframe></div><div><span class="lbl">${t}</span><h3 style="margin-top:6px">${h}</h3><p>${d}</p></div></article>`).join('');
-{const fit=()=>document.querySelectorAll('.pv').forEach(v=>v.style.setProperty('--s',v.clientWidth/1280));const ro=new ResizeObserver(fit);document.querySelectorAll('.pv').forEach(v=>ro.observe(v));
- document.querySelectorAll('.w').forEach(w=>{const f=w.querySelector('iframe');let raf=0;const go=dir=>{cancelAnimationFrame(raf);const st=()=>{try{const win=f.contentWindow,max=win.document.documentElement.scrollHeight-win.innerHeight,y=win.scrollY+(dir>0?3:-12);win.scrollTo(0,Math.max(0,Math.min(max,y)));if(dir>0?y<max:y>0)raf=requestAnimationFrame(st)}catch(e){}};st()};
+const pj=[
+ ['Kuaför','Lavin Saç Tasarım','Sıcak tonlar ve zarif yazılarla bir kuaför sitesi. Müşteri hizmeti seçip günü ve saati belirliyor, randevu mesajı WhatsApp’ta hazır açılıyor.',['WhatsApp randevu formu','Hizmet ve fiyat listesi','Harita ve çalışma saatleri'],'#c0573f','/ornek/kuafor.html'],
+ ['Petshop','Pati Dostu Petshop','Ferah, yeşil tonlarda bir mahalle petshop sitesi. Kategoriler bir bakışta görünüyor, sipariş tek dokunuşla WhatsApp’a gidiyor.',['Ürün kategorileri','Eve teslimat ve sipariş formu','Mobilde sabit WhatsApp butonu'],'#2f8f83','/ornek/petshop.html'],
+ ['Fotoğraf stüdyosu','Işık Atölyesi Fotoğraf','Fotoğrafları öne çıkaran sade ve şık bir stüdyo sitesi. Galeri, paketler ve tarih sorma formu tek sayfada.',['Kategorili portfolyo galerisi','Çekim paketleri','Müsaitlik sorma formu'],'#a88a6d','/ornek/fotograf.html']];
+$('work').innerHTML=pj.map(([t,h,d,f,c,u],i)=>`<article class="ref${i%2?' rev':''}" style="--c:${c}">
+ <div class="dev"><div class="lap"><div class="bar"><i></i><i></i><i></i><span>Örnek tasarım · ${h}</span></div><div class="scr" data-w="1280"><iframe src="${u}" title="${h} masaüstü önizleme" loading="lazy" tabindex="-1" aria-hidden="true" scrolling="no"></iframe></div></div>
+ <div class="ph"><div class="scr" data-w="390"><iframe src="${u}" title="${h} mobil önizleme" loading="lazy" tabindex="-1" aria-hidden="true" scrolling="no"></iframe></div></div></div>
+ <div class="txt"><span class="lbl">${t}</span><h3>${h}</h3><p>${d}</p><ul>${f.map(x=>`<li>${x}</li>`).join('')}</ul><span class="tag">Örnek çalışma · hayali işletme</span></div></article>`).join('');
+{const fit=()=>document.querySelectorAll('.scr').forEach(v=>v.style.setProperty('--s',v.clientWidth/+v.dataset.w));const ro=new ResizeObserver(fit);document.querySelectorAll('.scr').forEach(v=>ro.observe(v));
+ document.querySelectorAll('.ref').forEach(w=>{const fs=[...w.querySelectorAll('iframe')];let raf=0;const go=dir=>{cancelAnimationFrame(raf);const st=()=>{let more=false;for(const f of fs){try{const win=f.contentWindow,max=win.document.documentElement.scrollHeight-win.innerHeight,y=win.scrollY+(dir>0?3:-14);win.scrollTo(0,Math.max(0,Math.min(max,y)));if(dir>0?y<max:y>0)more=true}catch(e){}}if(more)raf=requestAnimationFrame(st)};st()};
   w.addEventListener('pointerenter',()=>go(1));w.addEventListener('pointerleave',()=>go(-1))})}
 $('faq').innerHTML=[
  ['Bir site ne kadar sürede hazır olur?','Tek sayfalık bir site genelde 1 hafta, birkaç sayfalık bir işletme sitesi 2 ila 3 hafta içinde yayında olur.'],
