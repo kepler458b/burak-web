@@ -95,7 +95,6 @@ legend{font-weight:800}
 .secim>div{min-width:0}
 fieldset label{margin:0 0 4px;font-weight:600;font-size:15px}
 select:disabled{opacity:1;color:#66726d;background:#e4eae7;border-color:#b5c0ba}
-#aracnot:empty{display:none}
 #elle{margin-top:12px}
 .konum{width:100%;margin-top:10px;background:#fff;box-shadow:inset 0 0 0 2px var(--yesil);color:var(--yesil)}
 .konum:hover{background:#e2efe8}
@@ -215,12 +214,7 @@ footer .kap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       <div class="secim" id="secim" hidden>
         <div><label for="marka">Marka</label><select id="marka"></select></div>
         <div><label for="model">Model</label><select id="model" disabled></select></div>
-        <div><label for="yil">Yıl</label><select id="yil" disabled></select></div>
-        <div><label for="kasa">Kasa</label><select id="kasa" disabled></select></div>
-        <div><label for="yakit">Yakıt</label><select id="yakit" disabled></select></div>
-        <div><label for="vites">Şanzıman</label><select id="vites" disabled></select></div>
       </div>
-      <p class="durum" id="aracnot" role="status"></p>
       <div id="elle"><label for="arac">Marka ve model</label>
       <input id="arac" placeholder="Örn. beyaz Renault Clio" autocomplete="off"></div>
     </fieldset>
@@ -252,7 +246,7 @@ footer .kap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   </div>
 </div></section>
 </main>
-<footer><div class="kap"><span>Çelikler Oto Yol Yardım</span><span>Araç verisi: <a href="https://github.com/gor3a/vehicle-makes-models" target="_blank" rel="noopener">vehicle-makes-models</a> (<a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">ODbL</a>)</span><span>Tasarım: <a href="https://burakakdenniz.netlify.app/" target="_blank" rel="noopener">Burak Akdeniz</a></span></div></footer>
+<footer><div class="kap"><span>Çelikler Oto Yol Yardım</span><span>Tasarım: <a href="https://burakakdenniz.netlify.app/" target="_blank" rel="noopener">Burak Akdeniz</a></span></div></footer>
 <a class="wp" href="https://wa.me/905323644221" target="_blank" rel="noopener" aria-label="WhatsApp'tan yazın"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.600-1.700A13 13 0 1 0 16 3zm0 23.700a10.600 10.600 0 0 1-5.400-1.500l-.4-.2-3.900 1 1-3.800-.2-.4A10.700 10.700 0 1 1 16 26.700zm5.900-8c-.3-.2-1.900-.9-2.200-1s-.5-.2-.7.2-.8 1-1 1.200-.4.2-.7 0a8.800 8.800 0 0 1-4.400-3.800c-.3-.6.3-.5.9-1.700.1-.2 0-.4 0-.5l-1-2.400c-.3-.6-.5-.5-.7-.5h-.6a1.200 1.200 0 0 0-.9.4 3.700 3.700 0 0 0-1.100 2.700 6.500 6.500 0 0 0 1.300 3.400 14.600 14.600 0 0 0 5.600 5c2.100.9 2.900 1 4 .8a3.400 3.400 0 0 0 2.200-1.600 2.800 2.800 0 0 0 .2-1.600c-.1-.2-.3-.3-.6-.4z"/></svg></a>
 <div class="alt-cubuk">
   <a class="btn" href="tel:+905323644221"><svg class="c" viewBox="0 0 24 24" aria-hidden="true"><use href="#tel"/></svg>Hemen ara</a>
@@ -262,93 +256,26 @@ footer .kap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 <script>
 (function(){
   var $=function(s){return document.querySelector(s)};
-  /* Araç seçimi: marka > model > yıl > kasa. Yakıt ve şanzıman tek seçenekse kendiliğinden dolar. */
-  var KASA=["Sedan","Hatchback","Station","SUV","Coupe","Cabrio","Minivan","Van","Pickup"],
-      YAKIT={B:"Benzin",D:"Dizel",L:"LPG",H:"Hibrit",E:"Elektrik"}, VITES={M:"Manuel",O:"Otomatik"},
-      A=window.ARACLAR, YOK="-", alan={};
-  ["marka","model","yil","kasa","yakit","vites"].forEach(function(k){alan[k]=$("#"+k)});
-  function doldur(el,ilk,liste,diger){
-    el.textContent="";
-    el.add(new Option(ilk,""));
-    liste.forEach(function(x){el.add(new Option(x[0],x[1]))});
-    if(diger&&diger.length){var g=document.createElement("optgroup");g.label="Diğer";diger.forEach(function(x){g.appendChild(new Option(x[0],x[1]))});el.appendChild(g)}
-    el.disabled=!liste.length&&!(diger&&diger.length);
-    if(liste.length===1)el.value=liste[0][1];
+  /* Araç seçimi: marka seçilince o markanın modelleri gelir */
+  var A=window.ARACLAR,YOK="-",marka=$("#marka"),model=$("#model");
+  function doldur(el,liste){
+    el.textContent="";el.add(new Option("Seçin",""));
+    liste.forEach(function(x){el.add(new Option(x,x))});
+    if(liste.length)el.add(new Option("Listede yok",YOK));
+    el.disabled=!liste.length;
   }
-  function bosalt(){[].forEach.call(arguments,function(k){doldur(alan[k],"Seçin",[])})}
-  function kayit(){return A[alan.marka.value]&&A[alan.marka.value][alan.model.value]}
-  function satirlar(){
-    var y=+alan.yil.value,m=kayit();
-    return m&&y?m[3].filter(function(s){return s[0]<=y&&(!s[1]||s[1]>=y)}):[];
-  }
-  function secenekler(){ /* seçili yıl ve kasa için {yakıt:{vites:1}} */
-    var o={},k=alan.kasa.value;
-    if(k==="")return o;
-    satirlar().filter(function(s){return s[2]==k}).forEach(function(s){
-      s[3].split(" ").forEach(function(c){var v=o[c[0]]=o[c[0]]||{};if(c[1]==="?")v.M=v.O=1;else v[c[1]]=1});
-    });
-    return o;
-  }
-  function ayir(ad,var_){var a=[],b=[];Object.keys(ad).forEach(function(k){(var_[k]?a:b).push([ad[k],k])});return a.length?[a,b]:[b,[]]}
-  function elle(){$("#elle").hidden=!!A&&alan.marka.value!==YOK&&alan.model.value!==YOK}
-  function not(){
-    var o=secenekler(),n="";
-    if(alan.kasa.value!==""&&Object.keys(o).length){
-      if(alan.yakit.value&&alan.vites.value)n="Yakıt ve şanzıman seçildi. Aracınız farklıysa değiştirin.";
-      else if(!alan.yakit.value)n="Bu araç birden fazla seçenekle satıldı. Sizinkini seçin.";
-      else n="Yakıta göre birden fazla şanzıman var. Sizinkini seçin.";
-    }
-    $("#aracnot").textContent=n;
-  }
-  function vitesKur(){
-    var o=secenekler(),v={};
-    if(alan.kasa.value===""){bosalt("vites");return not()}
-    Object.keys(o).forEach(function(y){if(!alan.yakit.value||y===alan.yakit.value||(alan.yakit.value==="L"&&!o.L&&y==="B"))for(var k in o[y])v[k]=1});
-    var a=ayir(VITES,v);doldur(alan.vites,"Seçin",a[0],a[1]);not();
-  }
-  function yakitKur(){
-    if(alan.kasa.value==="")bosalt("yakit");
-    else{var a=ayir(YAKIT,secenekler());doldur(alan.yakit,"Seçin",a[0],a[1])}
-    vitesKur();
-  }
-  function kasaKur(){
-    var m=kayit(),y=alan.yil.value,g={};
-    if(!m||!y)bosalt("kasa");
-    else{
-      satirlar().forEach(function(s){g[s[2]]=1});
-      var hepsi=m[2].split(""),l=hepsi.filter(function(k){return g[k]});
-      var cift=function(k){return [KASA[k],k]};
-      doldur(alan.kasa,"Seçin",(l.length?l:hepsi).map(cift),l.length?hepsi.filter(function(k){return !g[k]}).map(cift):[]);
-    }
-    yakitKur();
-  }
-  function yilKur(){
-    var m=kayit(),l=[];
-    if(m)for(var y=Math.min(m[1],new Date().getFullYear()+1);y>=m[0];y--)l.push([y,y]);
-    doldur(alan.yil,"Seçin",l);kasaKur();
-  }
-  function modelKur(){
-    var m=A[alan.marka.value];
-    if(m)doldur(alan.model,"Seçin",Object.keys(m).map(function(x){return [x,x]}).concat([["Listede yok",YOK]]));
-    else bosalt("model");
-    yilKur();elle();
-  }
+  function elle(){$("#elle").hidden=!!A&&marka.value!==YOK&&model.value!==YOK}
+  function secili(el){return el.value===YOK?"":el.value}
   function aracYaz(){
-    var p=[];
-    if(A&&alan.marka.value&&alan.marka.value!==YOK){
-      p.push(alan.marka.value+(kayit()?" "+alan.model.value:"")+(alan.yil.value?" "+alan.yil.value:""));
-      ["kasa","yakit","vites"].forEach(function(k){if(alan[k].value!=="")p.push(alan[k].selectedOptions[0].text)});
-    }
-    if(!$("#elle").hidden&&$("#arac").value.trim())p.push($("#arac").value.trim());
-    return p.join(", ");
+    var p=A?[secili(marka),secili(model)]:[];
+    if(!$("#elle").hidden)p.push($("#arac").value.trim());
+    return p.filter(Boolean).join(" ");
   }
   if(A){
     $("#secim").hidden=false;
-    doldur(alan.marka,"Seçin",Object.keys(A).map(function(x){return [x,x]}).concat([["Listede yok",YOK]]));
-    alan.marka.onchange=modelKur;
-    alan.model.onchange=function(){yilKur();elle()};
-    alan.yil.onchange=kasaKur;alan.kasa.onchange=yakitKur;alan.yakit.onchange=vitesKur;alan.vites.onchange=not;
-    modelKur();
+    doldur(marka,Object.keys(A));doldur(model,[]);
+    marka.onchange=function(){doldur(model,A[marka.value]||[]);elle()};
+    model.onchange=elle;elle();
   }
   $("#bul").addEventListener("click",function(){
     var d=$("#durum");
