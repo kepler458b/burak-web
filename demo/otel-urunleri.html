@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Otel ürünleri demosu</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="description" content="Otel odası, banyo, kat hizmetleri ve restoran ekipmanlarını tek listede toplayıp teklif isteyin.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600;700;800&family=Red+Hat+Text:wght@400;500;600&display=swap">
+<style>
+:root{--wine:#4b1228;--wine2:#6d1f3b;--blush:#f6dcd6;--brass:#f0b23e;--ink:#2a0d18;--soft:#6c4d58;--line:#ead9d8;--bg:#fff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Red Hat Text",system-ui,sans-serif;color-scheme:light;overflow-x:clip}
+h1,h2,h3,.logo{font-family:"Red Hat Display",system-ui,sans-serif;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,4.4vw,52px);font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(28px,3.4vw,42px);font-weight:800;letter-spacing:-.015em}
+h3{font-size:18px;font-weight:700;line-height:1.25}
+p{margin:0}a{color:inherit}
+.w{width:min(1240px,100% - 32px);margin-inline:auto}
+.band{padding-block:clamp(44px,6vw,84px)}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 22px;border-radius:8px;border:0;background:var(--brass);color:var(--ink);font-weight:600;text-decoration:none}
+.btn:hover{background:#ffc55a}
+.btn.line{background:none;border:1.5px solid currentColor;color:inherit}
+.btn.line:hover{background:#ffffff1c}
+.btn.dark{background:var(--wine);color:#fff}.btn.dark:hover{background:var(--wine2)}
+
+.top{background:var(--ink);color:#f3dfe0;font-size:14px}
+.top .w{display:flex;flex-wrap:wrap;gap:2px 24px;padding-block:8px}
+.top span:first-child{margin-right:auto}
+header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line)}
+header .w{display:flex;align-items:center;gap:26px;min-height:70px}
+.logo{display:flex;align-items:center;gap:10px;font-size:22px;font-weight:800;text-decoration:none;margin-right:auto}
+.logo svg{width:36px;height:36px}
+nav{display:flex;gap:24px}
+nav a{text-decoration:none;font-weight:500;padding:10px 0}nav a:hover{text-decoration:underline;text-underline-offset:6px}
+.list{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:8px 16px;border:0;border-radius:8px;background:var(--wine);color:#fff;font-weight:600;white-space:nowrap}
+.list b{background:var(--brass);color:var(--ink);border-radius:99px;min-width:26px;padding:1px 7px;text-align:center}
+.menu{display:none}
+
+.hero{background:linear-gradient(#4b1228,#6d1f3b 78%);color:#fff;overflow:hidden}
+.intro{display:grid;grid-template-columns:1.15fr 1fr;gap:20px 56px;align-items:end;padding-top:clamp(28px,3.4vw,48px)}
+.intro p{color:#f9e3df;max-width:52ch}
+.act{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
+.stage{margin-top:22px;background:linear-gradient(transparent 74.2%,#3a0d1f 74.2% 76.7%,#8f5a45 76.7%,#744234)}
+.room{position:relative;width:min(1240px,100%);margin-inline:auto}
+.room>svg{display:block;width:100%;height:auto}
+.spot{position:absolute;width:44px;height:44px;margin:-22px;border:0;background:none;padding:0}
+.spot::before{content:"";position:absolute;inset:11px;border-radius:50%;background:var(--brass);border:3px solid #fff;box-shadow:0 2px 8px #0007;transition:transform .15s}
+.spot:hover::before,.spot:focus-visible::before{transform:scale(1.3)}
+.spot span{position:absolute;bottom:42px;left:50%;transform:translateX(-50%);background:#fff;color:var(--ink);font-size:14px;font-weight:600;padding:5px 10px;border-radius:6px;white-space:nowrap;opacity:0;pointer-events:none;z-index:2}
+.spot:hover span,.spot:focus-visible span{opacity:1}
+.hint{display:none}
+
+.cats{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:10px;margin:28px 0 22px}
+.cat{display:grid;gap:4px;justify-items:center;align-content:start;border:0;border-radius:10px;background:var(--blush);padding:12px 8px 14px;font-weight:600;font-size:15px;line-height:1.25;text-align:center}
+.cat svg{width:100%;max-width:104px;height:auto}
+.cat:hover{background:#f0cac2}
+.cat[aria-pressed=true]{background:var(--wine);color:#fff}
+.find{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;margin-bottom:20px}
+.find input{flex:1 1 280px;min-height:50px;border:1.5px solid #b99aa3;border-radius:8px;padding:10px 16px;background:#fff}
+.find output{color:var(--soft)}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:30px 18px}
+.card{display:flex;flex-direction:column}
+.pic{border:0;padding:0;border-radius:10px;background:var(--blush);display:block;width:100%;overflow:hidden}
+.pic svg{display:block;width:100%;height:auto;transition:transform .25s}
+.pic:hover svg{transform:scale(1.05)}
+.card h3{margin:12px 0 3px}.card p{font-size:15px;color:var(--soft);margin-bottom:12px}
+.add{margin-top:auto;min-height:44px;border:1.5px solid var(--wine);border-radius:8px;background:#fff;color:var(--wine);font-weight:600;padding:8px 12px}
+.add:hover{background:var(--blush)}
+.add.on{background:var(--wine);color:#fff}
+.more{display:flex;justify-content:center;margin-top:34px}
+.none{grid-column:1/-1;padding:40px 0;text-align:center}
+
+.calc{background:var(--blush)}
+.calc .w{display:grid;grid-template-columns:1fr 1.25fr;gap:32px 64px}
+.calc label{display:block;font-weight:600;margin-top:22px}
+.calc label output{float:right;font:800 20px "Red Hat Display",sans-serif}
+input[type=range]{width:100%;height:44px;accent-color:var(--wine);margin:0;display:block}
+.res{background:#fff;border-radius:12px;padding:clamp(18px,2.6vw,32px)}
+.res ul{list-style:none;margin:0 0 20px;padding:0}
+.res li{display:grid;grid-template-columns:1fr auto;gap:0 14px;padding:11px 0;border-bottom:1px solid var(--line);align-items:center}
+.res li b{font:800 24px "Red Hat Display",sans-serif;font-variant-numeric:tabular-nums}
+.res small{font-size:14px;color:var(--soft);display:block}
+.note{font-size:14px;color:var(--soft);margin-top:14px}
+
+.proj{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:34px;list-style:none;padding:0}
+.proj li{padding:22px 22px 0 0;border-top:4px solid var(--wine);position:relative}
+.proj li::before{content:"";position:absolute;top:-11px;left:0;width:18px;height:18px;border-radius:50%;background:var(--brass);border:4px solid var(--wine)}
+.proj p{color:var(--soft);margin-top:6px}
+
+.about{background:var(--wine);color:#fff}
+.about .w{display:grid;grid-template-columns:1fr 1fr;gap:36px 64px;align-items:center}
+.about p{margin-top:16px;color:#f9e3df;max-width:60ch}
+.about svg{width:100%;height:auto;display:block;border-radius:12px}
+
+.faq{display:grid;grid-template-columns:1fr 1.7fr;gap:24px 64px}
+details{border-bottom:1px solid #d9bfc2}
+summary{cursor:pointer;font-weight:600;font-size:18px;padding:17px 34px 17px 0;list-style:none;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";position:absolute;right:6px;top:25px;width:9px;height:9px;border:solid var(--wine);border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+details[open] summary::after{transform:rotate(225deg);top:29px}
+details p{padding:0 34px 20px 0;color:var(--soft);max-width:68ch}
+
+footer{background:var(--ink);color:#f3dfe0}
+footer .g{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.2fr;gap:30px 48px;padding-block:clamp(40px,5vw,64px) 30px}
+footer h3{color:#fff;margin-bottom:10px}footer .logo{color:#fff;margin-bottom:12px}
+footer a,footer .lk{display:block;padding:5px 0;text-decoration:none;background:none;border:0;text-align:left;color:inherit}
+footer a:hover,footer .lk:hover{text-decoration:underline}
+.end{border-top:1px solid #ffffff2b;padding-block:16px;font-size:14px}
+
+dialog{border:0;padding:0;color:var(--ink);background:#fff}
+dialog::backdrop{background:#2a0d18b0}
+#pd{width:min(860px,100% - 24px);border-radius:14px;max-height:92dvh;overflow:auto}
+#pd .in{display:grid;grid-template-columns:1fr 1fr}
+#pd .im{background:var(--blush);display:grid;place-items:center}#pd .im svg{width:100%;height:auto}
+#pd .tx{padding:30px}
+#pd dl{display:grid;grid-template-columns:auto 1fr;gap:7px 18px;margin:18px 0 22px;font-size:15px}
+dt{color:var(--soft)}dd{margin:0;font-weight:500}
+.x{position:absolute;right:10px;top:10px;width:44px;height:44px;border:0;border-radius:50%;background:#fff;font-size:26px;line-height:1}
+.x:hover{background:var(--blush)}
+#qd{margin:0 0 0 auto;height:100dvh;max-height:none;width:min(480px,100%);max-width:none}
+#qd .in{padding:24px;min-height:100%;display:flex;flex-direction:column;gap:16px}
+#qd ul{list-style:none;margin:0;padding:0}
+#qd li{display:grid;grid-template-columns:64px 1fr auto;gap:4px 12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+#qd li svg{width:64px;background:var(--blush);border-radius:8px;display:block}
+#qd li b{line-height:1.25;font-weight:600}
+.qty{display:flex;align-items:center}
+.qty button{width:44px;height:44px;border:1px solid #cfb3ba;background:#fff;font-size:20px;border-radius:8px}
+.qty input{width:66px;height:44px;border:0;text-align:center;font-weight:600;background:none}
+.rm{border:0;background:none;padding:6px 0;color:var(--wine2);text-decoration:underline;font-size:14px;text-align:left;width:max-content;min-height:32px}
+.f{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.f label{font-size:14px;font-weight:600}.f .full{grid-column:1/-1}
+.f input,.f textarea{width:100%;min-height:46px;border:1.5px solid #b99aa3;border-radius:8px;padding:9px 12px;font-weight:400;font-size:16px;margin-top:4px;background:#fff}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+@media(max-width:1020px){
+ nav{display:none;position:absolute;inset:100% 0 auto;background:#fff;flex-direction:column;gap:0;padding:8px 16px 16px;border-bottom:1px solid var(--line)}
+ nav.open{display:flex}nav a{padding:12px 0;border-bottom:1px solid var(--line)}
+ .menu{display:inline-flex;align-items:center;min-height:46px;border:1.5px solid var(--wine);background:#fff;border-radius:8px;padding:8px 14px;font-weight:600}
+ header .w{gap:10px}
+ .cats{grid-template-columns:repeat(4,minmax(0,1fr))}.grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ footer .g{grid-template-columns:1fr 1fr}
+}
+@media(max-width:760px){
+ .top span:first-child{display:none}
+ .intro,.calc .w,.about .w,.faq,#pd .in{grid-template-columns:minmax(0,1fr)}
+ .stage{overflow-x:auto;scrollbar-width:none}
+ .room{width:860px}
+ .hint{display:block;font-size:14px;margin-top:14px;color:#f9e3df}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 12px}
+ .card h3{font-size:16px}.card p{font-size:14px}
+ .proj{grid-template-columns:minmax(0,1fr)}
+ .proj li{border-top:0;border-left:4px solid var(--wine);padding:0 0 26px 24px}.proj li::before{left:-11px;top:0}
+ #pd .im svg{max-height:230px}#pd .tx{padding:20px}
+}
+@media(max-width:480px){.logo{font-size:19px}.logo svg{width:30px;height:30px}.list{padding:8px 11px}.list i{display:none}.menu{padding:8px 11px}.cat{font-size:14px}footer .g{grid-template-columns:minmax(0,1fr)}.top .w{justify-content:space-between;gap:2px 10px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="top"><div class="w"><span>Otel, pansiyon ve apartlar için toptan tedarik</span><span>0212 555 00 00</span><span>Hafta içi 08.30–18.30</span></div></div>
+<header><div class="w">
+ <a class="logo" href="#anasayfa"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="8" fill="#4b1228"/><path d="M8 28a12 12 0 0 1 24 0z" fill="#f0b23e"/><rect x="6" y="29.500" width="28" height="3.500" rx="1.700" fill="#fff"/><circle cx="20" cy="13" r="2.600" fill="#fff"/></svg>Odabaşı</a>
+ <nav id="nav"><a href="#urunler">Ürünler</a><a href="#hesap">Oda hesabı</a><a href="#proje">Otel projeleri</a><a href="#hakkimizda">Hakkımızda</a><a href="#sss">Sorular</a><a href="#iletisim">İletişim</a></nav>
+ <button class="list" data-open><span>Teklif<i style="font-style:normal"> listem</i></span><b data-n>0</b></button>
+ <button class="menu" id="menu" aria-expanded="false" aria-controls="nav">Menü</button>
+</div></header>
+
+<main id="anasayfa">
+<section class="hero">
+ <div class="w intro">
+  <h1>Otel odanızın her parçası tek tedarikçiden</h1>
+  <div><p>Minibardan terliğe, kat arabasından açık büfeye kadar ihtiyacınızı seçin. Listenizi gönderin, teklifiniz tek seferde hazırlansın.</p>
+  <div class="act"><a class="btn" href="#urunler">Ürünleri incele</a><a class="btn line" href="#hesap">Odama göre hesapla</a></div>
+  <p class="hint">Odayı yana kaydırın, sarı noktalara dokunun.</p></div>
+ </div>
+ <div class="stage" id="stage"><div class="room" id="room"></div></div>
+</section>
+
+<section class="band" id="urunler"><div class="w">
+ <h2>Ürünler</h2>
+ <div class="cats" id="cats"></div>
+ <div class="find"><label class="sr" for="q">Ürün ara</label><input id="q" type="search" placeholder="Ürün arayın: terlik, kasa, havlu…" autocomplete="off"><output id="count"></output></div>
+ <div class="grid" id="grid"></div>
+ <div class="more"><button class="btn dark" id="more">Tüm ürünleri göster</button></div>
+</div></section>
+
+<section class="band calc" id="hesap"><div class="w">
+ <div><h2>Kaç adet lazım, odaya göre hesaplayın</h2>
+ <p style="margin-top:14px">Değerleri otelinize göre ayarlayın, miktarlar kendiliğinden değişir.</p>
+ <label for="r1">Oda sayısı<output id="o1"></output></label><input type="range" id="r1" min="5" max="250" step="5" value="40">
+ <label for="r2">Odadaki kişi sayısı<output id="o2"></output></label><input type="range" id="r2" min="1" max="4" value="2">
+ <label for="r3">Ortalama doluluk<output id="o3"></output></label><input type="range" id="r3" min="20" max="100" step="5" value="70">
+ <label for="r4">Buklet stoğu kaç gün yetsin<output id="o4"></output></label><input type="range" id="r4" min="15" max="120" step="15" value="30">
+ </div>
+ <div class="res"><ul id="res"></ul><button class="btn dark" id="addall" style="width:100%">Hepsini teklif listeme ekle</button>
+ <p class="note">Hesap varsayımları: her konuk için gecede bir buklet, kişi başı üç takım havlu, her 15 odaya bir kat arabası. Kesin miktar teklif sırasında netleşir.</p></div>
+</div></section>
+
+<section class="band" id="proje"><div class="w">
+ <h2>Yeni otel açılışı ve yenileme projeleri</h2>
+ <p style="margin-top:12px;max-width:65ch;color:var(--soft)">Tek tek ürün aramak yerine oda planınızı gönderin. Mobilyadan buklete bütün kalemler birlikte planlansın.</p>
+ <ol class="proj">
+  <li><h3>Planı alırız</h3><p>Oda tipleri, kat planı ve bütçe aralığı konuşulur.</p></li>
+  <li><h3>Örnek oda kurulur</h3><p>Seçilen ürünler tek odada denenir, renk ve ölçü onaylanır.</p></li>
+  <li><h3>Üretim ve logo baskısı</h3><p>Mobilya üretilir, buklet ve tekstil otelin logosuyla hazırlanır.</p></li>
+  <li><h3>Kat kat teslimat</h3><p>Ürünler montaj sırasına göre odalara yerleştirilir.</p></li>
+ </ol>
+</div></section>
+
+<section class="band about" id="hakkimizda"><div class="w">
+ <div><h2>Otelcinin dilinden anlayan bir depo</h2>
+ <p>Odabaşı, konaklama işletmelerinin günlük ihtiyaçlarını ve açılış ekipmanlarını aynı çatı altında toplar. Küçük bir pansiyon da yüz odalı bir otel de aynı listeden sipariş verir.</p>
+ <p>Ürünleri otel kullanımına göre seçeriz: sık yıkanan havlu, sessiz çalışan minibar, yedek parçası bulunan kat arabası.</p>
+ <div class="act" style="margin-top:26px"><button class="btn" data-open>Teklif listemi aç</button></div></div>
+ <div id="depot"></div>
+</div></section>
+
+<section class="band" id="sss"><div class="w faq">
+ <h2>Sık sorulan sorular</h2>
+ <div>
+ <details open><summary>Sitede neden fiyat yazmıyor?</summary><p>Fiyat; adede, logo baskısına ve teslimat yerine göre değişir. Listenizi gönderdiğinizde bütün kalemler için tek teklif hazırlanır.</p></details>
+ <details><summary>En az kaç adet sipariş verebilirim?</summary><p>Ekipman ve mobilyada tek adet istenebilir. Buklet ürünleri koli ile satılır, koli adedi ürün sayfasında yazar.</p></details>
+ <details><summary>Ürünlere otelimizin logosu basılır mı?</summary><p>Buklet, terlik, havlu ve bornozda logo çalışması yapılabilir. Logonuzu teklif aşamasında iletmeniz yeterlidir.</p></details>
+ <details><summary>Sipariş vermeden numune görebilir miyim?</summary><p>Buklet ve tekstil ürünlerinde numune isteyebilirsiniz. Teklif notuna hangi ürünleri görmek istediğinizi yazın.</p></details>
+ <details><summary>Şehir dışına gönderim var mı?</summary><p>Küçük siparişler kargoyla, mobilya ve büyük ekipman nakliyeyle gönderilir. Nakliye bedeli teklifte ayrıca gösterilir.</p></details>
+ </div>
+</div></section>
+</main>
+
+<footer id="iletisim"><div class="w">
+ <div class="g">
+ <div><div class="logo">Odabaşı</div><p>Otel ekipmanları, buklet, tekstil ve mobilya tedariki.</p></div>
+ <div><h3>Ürünler</h3><div id="fcat"></div></div>
+ <div><h3>Kurumsal</h3><a href="#hakkimizda">Hakkımızda</a><a href="#proje">Otel projeleri</a><a href="#hesap">Oda hesabı</a><a href="#sss">Sorular</a></div>
+ <div><h3>İletişim</h3><a href="tel:+902125550000">0212 555 00 00</a><a href="mailto:bilgi@example.com">bilgi@example.com</a><p style="padding:5px 0">Örnek Mahallesi, Depo Sokak 1, İstanbul</p><p>Hafta içi 08.30–18.30<br>Cumartesi 08.30–13.00</p></div>
+ </div>
+ <p class="end">Bu sayfa bir tasarım demosudur. Firma adı, iletişim bilgileri ve ürün özellikleri örnektir.</p>
+</div></footer>
+
+<dialog id="pd" aria-labelledby="pt"><div class="in" id="pi"></div><button class="x" data-x aria-label="Kapat">×</button></dialog>
+<dialog id="qd" aria-labelledby="qt"><div class="in">
+ <h2 id="qt" style="font-size:28px;padding-right:44px">Teklif listem</h2>
+ <div id="empty"><p>Listeniz boş. Ürünlerden ekleyin ya da oda hesabını kullanın.</p></div>
+ <ul id="ql"></ul>
+ <form id="qf" class="f">
+  <label for="h1">Otel adı<input id="h1" autocomplete="organization"></label>
+  <label for="h2">Şehir<input id="h2" autocomplete="address-level2"></label>
+  <label for="h3" class="full">Not<textarea id="h3" rows="2" placeholder="Logo baskısı, teslim tarihi, numune isteği…"></textarea></label>
+  <a class="btn full" id="wa" target="_blank" rel="noopener">WhatsApp ile gönder</a>
+  <button class="btn line full" type="button" id="cp" style="color:var(--wine)">Listeyi metin olarak kopyala</button>
+  <p class="full note" id="st" role="status" style="margin:0">Demoda WhatsApp, mesajı göndereceğiniz kişiyi size seçtirir.</p>
+ </form>
+</div><button class="x" data-x aria-label="Kapat">×</button></dialog>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const W='#4b1228',V='#7c2a47',B='#f0b23e',S='#c9ced6',D='#8f97a3',K='#333a45',F='#fff',T='#a86a4e',U='#84492f',P='#e9a79c',G='#e9ecf0';
+const r=(x,y,w,h,f,q=0,e='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${q}" fill="${f}" ${e}/>`;
+const c=(x,y,q,f,e='')=>`<circle cx="${x}" cy="${y}" r="${q}" fill="${f}" ${e}/>`;
+const p=(d,f,e='')=>`<path d="${d}" fill="${f}" ${e}/>`;
+const l=(d,s,w=4)=>`<path d="${d}" fill="none" stroke="${s}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+const sh=(x,w,y=138)=>`<ellipse cx="${x}" cy="${y}" rx="${w}" ry="6" fill="#4b1228" opacity=".16"/>`;
+const wh=(x,y=132,q=7)=>c(x,y,q,K)+c(x,y,q*.4,S);
+const bot=(x,y,w,h,f,cap=W)=>r(x+w*.3,y-12,w*.4,14,cap,2)+r(x,y,w,h,f,6)+r(x+w*.72,y+3,w*.28-2,h-6,'#0000001a',4)+r(x+w*.14,y+h*.4,w*.56,h*.3,F,2);
+const A={
+minibar:sh(100,48)+r(58,22,84,114,K,6)+r(64,28,72,102,'#4a5361',4)+r(70,34,60,90,'#dcefF4',3)+r(70,62,60,3,D)+r(70,93,60,3,D)+[76,90,104,117].map((x,i)=>r(x,44,8,18,[W,B,V,T][i],2)+r(x+2,39,4,7,[W,B,V,T][i],1)).join('')+[76,92,108].map((x,i)=>r(x,76,11,17,[B,P,S][i],2)).join('')+r(76,104,46,19,F,2)+r(132,58,4,40,S,2),
+kasa:sh(100,60,128)+r(44,42,112,84,K,6)+r(52,50,96,68,'#4f5967',4)+r(62,60,38,22,'#1c222b',3)+`<text x="81" y="76" text-anchor="middle" font-size="14" font-family="monospace" fill="#f0b23e">2580</text>`+[0,1,2,3,4,5].map(i=>c(67+i%3*14,92+(i/3|0)*12,4,S)).join('')+c(126,86,13,S)+c(126,86,8,D)+r(124,70,4,32,F,2),
+ikram:sh(100,76,130)+p('M24 116h152l-8 12H32z',U)+r(22,110,156,7,T,3)+p('M52 52h44l8 58H44z',S)+p('M82 52h14l8 58H88z',D)+r(56,44,36,9,K,4)+c(74,42,4,K)+l('M102 60c20 0 20 38 4 42',K,7)+p('M52 62l-12-6 6 20z',S)+p('M122 90h24v14q0 6-6 6h-12q-6 0-6-6z',F)+l('M146 94q10 1 0 11',F,4)+r(154,92,8,18,B,1)+r(163,92,8,18,P,1),
+kurutma:sh(104,44,140)+p('M44 42h72a26 26 0 0 1 0 54H44z',W)+p('M44 70h94a26 26 0 0 1-22 26H44z','#00000030')+r(34,38,14,62,K,3)+c(116,69,15,V)+c(116,69,8,K)+p('M94 92h26l8 42h-24z',V)+r(106,104,8,14,B,3)+l('M118 134c20 8 30-4 46 2',K,4),
+telefon:sh(100,62,128)+p('M48 72h104l12 54H36z',K)+r(48,54,104,18,'#4a5361',8)+r(44,50,30,22,K,8)+r(126,50,30,22,K,8)+[0,1,2,3,4,5,6,7,8].map(i=>r(84+i%3*12,82+(i/3|0)*12,9,8,S,2)).join('')+r(128,84,20,10,B,2)+r(50,84,22,26,F,2),
+tv:sh(100,40,140)+r(20,28,160,94,'#1d222b',5)+r(25,33,150,82,V,2)+p('M25 92q34-30 70-8t80-16v47H25z',W)+c(140,56,11,B)+r(92,122,16,12,K)+r(70,133,60,5,K,2),
+sehpa:sh(100,64)+l('M52 92l92 44M148 92L56 136',T,6)+r(44,86,112,7,U,3)+r(58,40,84,46,W,7)+l('M86 40v-9h28v9',K,4)+r(72,40,6,46,B)+r(122,40,6,46,B),
+kilit:r(66,14,68,132,'#b67c5e',0)+r(80,22,40,112,S,8)+r(110,22,10,112,D,5)+r(86,30,28,34,K,4)+c(100,47,7,B)+c(100,84,7,K)+r(54,80,48,9,K,4)+r(128,40,46,30,F,4,'transform="rotate(-12 150 55)"')+r(128,46,46,6,W,0,'transform="rotate(-12 150 55)"'),
+aski:[0,18,36].map((y,i)=>l(`M100 ${46+y}v-8q10-3 8-11t-12-4`,D,4)+p(`M100 ${44+y}l56 30q4 8-4 8H48q-8 0-4-8zM100 ${56+y}l-34 18h68z`,[U,T,'#c98a6a'][i],'fill-rule="evenodd"')).join(''),
+buklet:sh(100,76,130)+bot(38,52,28,76,P)+bot(74,42,30,86,W,B)+bot(112,52,28,76,B)+r(146,100,26,28,F,3)+r(146,110,26,7,W),
+sabun:sh(100,64,124)+r(42,72,76,48,F,12)+r(42,104,76,16,G,8)+`<text x="80" y="101" text-anchor="middle" font-size="15" font-weight="700" font-family="sans-serif" fill="#7c2a47">OTEL</text>`+r(106,90,54,32,P,4)+r(124,90,14,32,W)+c(54,54,8,F)+c(70,44,5,F)+c(40,42,4,F),
+terlik:sh(100,66,132)+[62,138].map(x=>`<ellipse cx="${x}" cy="82" rx="27" ry="50" fill="${G}"/><ellipse cx="${x}" cy="80" rx="23" ry="46" fill="#fff"/>`+p(`M${x-26} 78q0-46 26-46t26 46q-26 14-52 0z`,F,'stroke="#d5c3c4" stroke-width="2"')+c(x,58,8,W)).join(''),
+dis:sh(100,60,132)+r(46,26,44,104,F,4)+r(46,44,44,22,W)+l('M112 34v92',B,7)+r(105,28,12,24,F,3)+[0,1,2,3].map(i=>r(117,30+i*6,8,4,S,1)).join('')+p('M138 50h24l-4 74h-16z',P)+r(141,122,18,10,W,2),
+dikis:sh(100,60,126)+p('M40 46h56v76H40z',W)+p('M96 46h64v76H96z',F)+[B,P,V,K].map((f,i)=>r(106,56+i*14,34,8,f,3)).join('')+l('M150 56v56',D,3)+c(68,84,14,V)+c(68,84,4,B),
+dispenser:r(28,18,144,8,S,3)+[40,82,124].map((x,i)=>r(x,46,36,82,[W,B,P][i],6)+r(x+7,74,22,26,F,2)+r(x+14,32,8,16,K)+r(x+4,28,22,7,K,3)+r(x-2,104,40,7,S,2)).join(''),
+nevresim:sh(100,78,134)+r(26,98,148,32,F,8)+r(26,114,148,16,G,8)+r(32,72,136,28,F,8)+r(32,86,136,14,G,7)+r(40,40,56,34,F,12)+r(104,40,56,34,F,12)+r(60,72,18,58,W),
+havlu:sh(100,64,136)+[[104,W],[78,F],[52,P]].map(([y,f])=>r(42,y,116,28,f,13)+l(`M56 ${y+14}h88`,'#0000001c',3)).join('')+r(66,26,68,26,F,12)+c(79,39,9,G)+c(79,39,4,F),
+bornoz:sh(100,34,148)+l('M100 20v-8',K,4)+p('M84 20h32l34 22 10 64-20 4-10-44 6 78H64l6-78-10 44-20-4 10-64z',F)+p('M84 20l16 40 16-40 8 5-22 56-26-56z',P)+r(66,78,68,10,W)+l('M94 88l-4 30',W,6)+p('M100 88v56',F)+l('M100 90v54',G,3),
+yastik:sh(100,74,128)+p('M30 92q0-8 12-8h116q12 0 12 8-5 16 0 30-60 8-140 0 6-14 0-30z',F)+p('M36 50q0-9 12-8 52-7 104 0 12-1 12 8-5 16 0 32-62 9-128 0 6-16 0-32z',F,'stroke="#ead9d8" stroke-width="2"')+p('M36 82q66 9 128 0l-2-10q-62 9-124 0z',G),
+yatak:sh(100,84,140)+r(26,28,148,78,W,8)+[26,63,100,137].map(x=>l(`M${x+37} 32v60`,V,2)).join('')+r(42,70,52,24,F,9)+r(106,70,52,24,F,9)+p('M30 88h140l6 34H24z',F)+p('M27 104h146l3 18H24z',B)+r(24,120,152,14,U,3),
+komodin:sh(100,50)+r(56,64,88,68,T,4)+r(52,58,96,8,U,2)+r(64,72,72,24,'#bd8063',2)+r(64,100,72,24,'#bd8063',2)+c(100,84,3,B)+c(100,112,3,B)+p('M84 20h32l8 24H76z',B)+r(97,44,6,14,K),
+masa:sh(100,80)+r(24,64,152,9,U,2)+r(30,73,8,64,T)+r(162,73,8,64,T)+r(108,73,54,22,T)+c(135,84,3,B)+r(70,86,46,8,W,4)+r(72,94,42,6,V)+l('M78 100l-4 36M108 100l4 36',K,4)+p('M44 34l20-8 8 14-16 7z',B)+l('M58 42l-8 20',K,4),
+berjer:sh(100,56)+p('M60 30q40-14 80 0l6 64H54z',W)+p('M60 84h80v34H60z',V)+r(42,68,22,54,W,10)+r(136,68,22,54,W,10)+l('M58 120l-4 16M142 120l4 16',U,6)+r(78,62,44,28,B,8),
+dolap:sh(100,62,146)+r(40,16,120,128,U,3)+r(45,21,52,118,T)+r(102,21,53,118,'#5a2f1e')+l('M104 36h50',S,4)+p('M112 40h16l4 50h-24z',F)+p('M134 40h14l4 42h-20z',B)+r(90,70,4,24,B,2)+r(108,112,40,20,W,3),
+ayna:l('M56 130v-46h30',D,7)+r(46,68,18,62,S,4)+c(118,68,46,D)+c(118,68,41,'#d9ecf2')+p('M88 88l46-50 12 8-46 50z',F,'opacity=".7"')+c(118,68,43,'none','stroke="#fff" stroke-width="4"'),
+sabunluk:r(66,18,68,106,F,10)+r(66,92,68,32,G,10)+r(78,34,44,44,W,6)+p('M100 42q12 16 0 26-12-10 0-26z',B)+r(86,120,28,10,K,3)+p('M100 134q7 9 0 14-7-5 0-14z',P),
+havluluk:r(28,34,10,74,S,3)+r(162,34,10,74,S,3)+r(28,42,144,7,D,3)+r(28,64,144,7,D,3)+r(28,86,144,7,D,3)+r(50,26,62,17,F,7)+r(56,86,50,54,W)+r(56,128,50,5,B)+r(116,64,38,50,P),
+tutunma:r(34,26,24,24,S,6)+r(34,104,24,24,S,6)+l('M46 38h64q32 0 32 34t-32 34H46',D,13)+l('M46 35h64q34 0 35 36',F,3)+r(74,98,30,16,K,5),
+kat:sh(100,78,142)+r(36,34,92,8,K,2)+r(36,70,92,6,D)+r(36,104,92,6,D)+r(34,34,6,92,K)+r(124,34,6,92,K)+r(46,18,30,16,F,3)+r(80,22,38,12,P,3)+r(44,52,34,18,F,4)+r(82,48,34,22,W,4)+r(44,84,34,20,B,3)+bot(88,84,14,20,V)+p('M130 46h42l-6 72h-32z',W)+r(128,42,46,7,K,3)+r(30,124,142,7,K,2)+wh(48,138)+wh(152,138),
+camasir:sh(100,66,144)+p('M44 52h112l-12 68H56z',F)+p('M132 52h24l-12 68h-18z',G)+r(38,46,124,9,S,4)+p('M56 46q10-22 34-14 24-14 52 14z',P)+r(52,120,96,7,D,2)+wh(64,136)+wh(136,136),
+bellboy:sh(100,62,146)+l('M46 118V56q0-40 54-40t54 40v62',B,7)+r(38,116,124,12,W,3)+c(100,14,6,B)+r(56,78,44,38,V,4)+l('M70 78v-7h16v7',K,4)+r(104,60,36,56,K,5)+l('M112 68v40M122 68v40M132 68v40',D,2)+l('M60 24h80',B,4)+wh(54,138,9)+wh(146,138,9),
+zil:sh(100,60,124)+p('M50 100a50 50 0 0 1 100 0z',B)+p('M112 52a50 50 0 0 1 38 48h-22q0-30-16-48z','#c98a1f')+r(42,100,116,10,W,4)+r(36,110,128,10,K,4)+r(95,38,10,14,K)+c(100,36,8,S)+l('M66 86q4-18 18-26','#fff3',5),
+bariyer:sh(48,24,138)+sh(152,24,138)+[48,152].map(x=>r(x-4,40,8,94,B)+c(x,34,10,B)+r(x-20,130,40,8,'#c98a1f',4)).join('')+l('M54 52q46 50 92 0',W,11)+l('M54 50q46 50 92 0',V,3),
+chafing:sh(100,72,138)+p('M40 72a60 40 0 0 1 120 0z',S)+p('M128 40q28 10 32 32h-22q0-18-10-32z',D)+r(90,26,20,8,K,3)+r(30,72,140,9,D,3)+r(38,81,124,20,S,3)+l('M44 101l-6 34M156 101l6 34M40 126h120',K,5)+r(80,114,40,12,K,2)+p('M100 114q-7-7 0-14 7 7 0 14z',B),
+sebil:sh(100,60,140)+[40,106].map((x,i)=>r(x,34,54,78,F,6,'opacity=".8"')+r(x+4,54,46,54,[B,P][i],4)+r(x-2,26,58,10,K,3)+r(x+23,102,9,12,S,2)+r(x+6,112,42,24,W,3)+c(x+16,72,6,F,'opacity=".6"')+c(x+34,86,5,F,'opacity=".6"')).join(''),
+servis:sh(100,66,142)+l('M40 30v100M160 30v100',D,6)+[44,80,116].map(y=>r(36,y,128,7,S,2)).join('')+p('M70 44a22 20 0 0 1 44 0z',B)+c(92,23,3,B)+[0,1,2].map(i=>r(124,36-i*5,28,4,F,2)).join('')+r(54,62,16,18,F,2)+r(76,62,16,18,F,2)+r(108,100,36,16,W,2)+wh(44,138)+wh(156,138),
+mama:sh(100,46,146)+l('M74 60L60 144M126 60l14 84M68 112h64',T,7)+r(70,22,60,46,U,6)+r(78,30,44,28,T,4)+r(56,68,88,10,F,4)+r(82,78,36,10,W,3),
+zemin:sh(100,76,142)+p('M44 78h86q20 0 20 24v22H44z',W)+p('M56 46h60v34H56z',V)+r(64,54,26,14,F,2)+l('M48 82L28 34h-10',K,6)+r(36,124,126,10,K,4)+wh(66,134,11)+r(118,130,46,10,B,4)+c(132,98,8,B),
+paspas:sh(100,68,142)+p('M50 88h74l-8 42H58z',B)+r(46,80,82,10,'#c98a1f',3)+r(104,62,28,24,K,3)+l('M84 84L150 12',S,5)+p('M70 76h28l6 22H62z',F)+wh(66,136)+wh(110,136)+p('M140 100h28v34h-28z',W),
+levha:sh(100,48,142)+p('M78 20h44l22 118h-22l-4-12H82l-4 12H56z',B)+p('M100 42l26 50H74z',F)+r(97,58,6,18,W,2)+c(100,83,3.500,W)+r(80,102,40,6,W,2),
+kimya:sh(100,70,136)+p('M46 54h22l20 14v64H36V64z',W)+r(48,42,16,13,B,2)+r(44,82,36,28,F,2)+p('M108 74h32v58h-32z',P)+r(114,92,20,22,F,2)+r(118,60,12,15,K)+p('M108 50h30v10h-22l-4 10z',K)+bot(150,86,20,46,B)
+};
+const C=[['oda','Oda içi ekipman','minibar'],['buklet','Buklet','buklet'],['tekstil','Tekstil','havlu'],['mobilya','Mobilya','yatak'],['banyo','Banyo','ayna'],['kat','Kat ve resepsiyon','bellboy'],['restoran','Restoran','chafing'],['temizlik','Temizlik','zemin']];
+// id, kategori, ad, kısa açıklama, özellikler
+const I=[
+['minibar','oda','Cam kapılı minibar','40 litre, sessiz soğutma',{Hacim:'40 litre',Soğutma:'Absorbe, motorsuz',Kapı:'Cam, yönü değişebilir'}],
+['buklet','buklet','Şampuan ve duş jeli seti','30 ml şişe, logo basılabilir',{Hacim:'30 ml',Koli:'200 adet',Baskı:'Tek veya çok renk'}],
+['yatak','mobilya','Yatak başlığı ve baza','Ölçüye göre kumaş kaplama',{Ölçü:'90 ile 200 cm arası',Kaplama:'Kumaş veya suni deri',Montaj:'Duvara sabit başlık'}],
+['kat','kat','Kat arabası','Üç raflı, çamaşır torbalı',{Raf:'3 adet',Torba:'Sökülür, yıkanır',Teker:'İki sabit, iki döner'}],
+['terlik','buklet','Otel terliği','Havlu kumaş, kaymaz taban',{Kumaş:'Havlu veya waffle',Taban:'4 mm EVA',Koli:'100 çift'}],
+['kasa','oda','Şifreli oda kasası','Laptop sığan iç hacim',{Açılış:'Şifre ve yönetici kodu',Montaj:'Dolap içine sabitlenir',Besleme:'4 adet AA pil'}],
+['havlu','tekstil','Havlu takımı','Yüz, banyo ve ayak havlusu',{Gramaj:'500 g/m²',İplik:'%100 pamuk',Seçenek:'Bordürlü veya düz'}],
+['chafing','restoran','Reşo','Açık büfe için tam boy',{Kapasite:'GN 1/1, 9 litre',Gövde:'Paslanmaz çelik',Isıtma:'Jel yakıt veya elektrik'}],
+['ayna','banyo','Makyaj aynası','Duvara monte, çift taraflı',{Büyütme:'3 kat',Kol:'Katlanır',Seçenek:'Işıklı veya ışıksız'}],
+['ikram','oda','İkram tepsisi ve su ısıtıcı','Tepsi, ısıtıcı ve fincan seti',{Isıtıcı:'0,8 litre',Tepsi:'Ahşap görünümlü',Set:'2 fincan, 1 poşetlik'}],
+['bellboy','kat','Bellboy arabası','Kubbe askılı, halı tabanlı',{Gövde:'Paslanmaz çelik',Renk:'Altın veya krom',Teker:'Şişme lastik'}],
+['zemin','temizlik','Zemin temizleme makinesi','İtmeli, akülü kullanım',{Genişlik:'50 cm fırça',Besleme:'Akülü',Kullanım:'Lobi, koridor, restoran'}],
+['kurutma','oda','Saç kurutma makinesi','Duvar üniteli, otomatik kapanma',{Güç:'1600 W',Kademe:'2 hız',Güvenlik:'Aşırı ısı koruması'}],
+['telefon','oda','Oda telefonu','Resepsiyon tuşlu, masa üstü',{Tuş:'Tek dokunuşla resepsiyon',Seçenek:'Banyo tipi paralel'}],
+['tv','oda','Otel televizyonu','Otel modu ve kanal kilidi',{Ekran:'32 ile 55 inç',Özellik:'Ses sınırı, karşılama ekranı'}],
+['sehpa','oda','Bavul sehpası','Katlanır ahşap ayak',{Malzeme:'Kayın ağacı',Kayış:'Dokuma bant'}],
+['kilit','oda','Kartlı kapı kilidi','Kart ve mobil anahtar',{Kart:'RFID',Besleme:'Pil',Acil:'Mekanik anahtar'}],
+['aski','oda','Ahşap askı','Hırsızlığa karşı halkalı',{Malzeme:'Ahşap',Koli:'50 adet'}],
+['sabun','buklet','Otel sabunu','Ambalajlı, 15 ve 25 gram',{Gramaj:'15 g veya 25 g',Koli:'500 adet'}],
+['dis','buklet','Diş bakım seti','Fırça ve macun, kutulu',{Kutu:'Karton',Koli:'250 adet'}],
+['dikis','buklet','Dikiş seti','İplik, iğne ve düğme',{Kutu:'Karton kapak',Koli:'500 adet'}],
+['dispenser','buklet','Duş dispenseri','Dolumlu, atığı azaltır',{Hacim:'3 × 300 ml',Montaj:'Kilitli duvar askısı'}],
+['nevresim','tekstil','Nevresim takımı','Saten, sık yıkamaya uygun',{Dokuma:'300 tel saten',Ölçü:'Tek, çift ve king',Renk:'Beyaz'}],
+['bornoz','tekstil','Bornoz','Şal yaka, nakış yapılabilir',{Kumaş:'Havlu veya waffle',Beden:'Standart, çocuk'}],
+['yastik','tekstil','Yastık','Silikon elyaf veya kaz tüyü',{Ölçü:'50 × 70 cm',Seçenek:'Yumuşak, sert'}],
+['komodin','mobilya','Komodin','İki çekmeceli, prizli seçenek',{Yüzey:'Çizilmeye dayanıklı',Seçenek:'USB priz'}],
+['masa','mobilya','Çalışma masası','Çekmeceli, sandalyeyle takım',{Genişlik:'100 veya 120 cm',Yüzey:'Ahşap kaplama'}],
+['berjer','mobilya','Berjer','Oda ve lobi için',{Ayak:'Kayın ağacı',Kumaş:'Leke tutmaz'}],
+['dolap','mobilya','Açık gardırop','Askılık ve kasa bölmeli',{Genişlik:'Projeye göre',Bölme:'Kasa ve bavul alanı'}],
+['sabunluk','banyo','Sıvı sabunluk','Kilitli, ortak alanlar için',{Hacim:'1 litre',Seçenek:'Sensörlü'}],
+['havluluk','banyo','Havlu rafı','Paslanmaz, katlı raf',{Genişlik:'60 cm',Malzeme:'Paslanmaz çelik'}],
+['tutunma','banyo','Tutunma barı','Erişilebilir odalar için',{Tip:'Sabit veya katlanır',Malzeme:'Paslanmaz çelik'}],
+['camasir','kat','Çamaşır toplama arabası','Torbası sökülür',{Hacim:'200 litre',Torba:'Yıkanabilir'}],
+['zil','kat','Resepsiyon zili','Pirinç görünümlü',{Malzeme:'Metal',Taban:'Kaymaz'}],
+['bariyer','kat','Yönlendirme bariyeri','Kadife halatlı, ikili',{Yükseklik:'95 cm',Halat:'150 cm kadife'}],
+['sebil','restoran','İçecek sebili','İkili, buzluk hazneli',{Hacim:'2 × 8 litre',Gövde:'Kırılmaz kap'}],
+['servis','restoran','Servis arabası','Üç katlı, sessiz teker',{Kat:'3 adet',Malzeme:'Paslanmaz çelik'}],
+['mama','restoran','Mama sandalyesi','Ahşap, istiflenebilir',{Kemer:'Emniyet kemerli',Tabla:'Sökülür'}],
+['paspas','temizlik','Paspas arabası','Presli, çift kova',{Kova:'2 × 20 litre',Pres:'Metal'}],
+['levha','temizlik','Kaygan zemin levhası','Katlanır, çift yüzlü',{Yükseklik:'60 cm',Renk:'Sarı'}],
+['kimya','temizlik','Temizlik kimyasalları','Banyo, yüzey ve cam için',{Ambalaj:'5 litre bidon',Belge:'Güvenlik bilgi formu'}]
+];
+const X=Object.fromEntries(I.map(a=>[a[0],a]));
+const svg=(k,t='')=>`<svg viewBox="0 0 200 160" ${t?`role="img" aria-label="${t}"`:'aria-hidden="true"'}>${A[k]}</svg>`;
+
+/* oda sahnesi */
+const g=(x,y,s,k)=>`<g transform="translate(${x} ${y}) scale(${s})">${A[k]}</g>`;
+$('room').innerHTML=`<svg viewBox="0 0 1200 520" role="img" aria-label="Pencereli, yataklı, televizyonlu ve minibarlı bir otel odası çizimi">
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#33406f"/><stop offset=".6" stop-color="#d9788a"/><stop offset="1" stop-color="#ffc98a"/></linearGradient>
+<radialGradient id="glow"><stop stop-color="#ffd27a" stop-opacity=".6"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></radialGradient></defs>
+${r(390,0,384,399,'#64193a')}${[454,518,582,646,710].map(x=>r(x,0,2,399,'#6d1f3b')).join('')}
+${r(0,386,1200,13,'#3a0d1f')}
+${r(64,56,250,250,'#fff',4)}${r(74,66,230,230,'url(#sky)')}${c(250,222,24,'#fff0c9')}
+${p('M74 250h26v-40h28v24h22v-58h30v70h20v-30h34v44h18v-26h22v62H74z','#5b3a63')}${p('M74 274q60-22 120-6t110-12v40H74z','#3b2349')}
+${[[108,222],[116,236],[158,190],[166,206],[158,222],[210,230],[220,246]].map(([x,y])=>r(x,y,5,7,B)).join('')}${r(186,66,6,230,F)}
+${r(36,38,306,8,B,4)}${p('M40 46h62q-4 150-22 220 2 80-2 126H40z',P)}${p('M276 46h62v346h-38q-4-60-2-126-18-70-22-220z',P)}${[56,72,306,322].map(x=>l(`M${x} 50v336`,'#d68c80',3)).join('')}
+${c(360,262,130,'url(#glow)')}${c(806,262,130,'url(#glow)')}
+${r(404,176,356,210,'#f6dcd6',14)}${[493,582,671].map(x=>l(`M${x} 184v130`,'#e2b9b2',3)).join('')}
+<ellipse cx="582" cy="486" rx="300" ry="26" fill="#3a0d1f" opacity=".35"/>
+${r(432,272,138,62,F,22)}${r(594,272,138,62,F,22)}${p('M432 312q66 20 138 0v10q0 12-20 12h-98q-20 0-20-12z',G)}${p('M594 312q66 20 138 0v10q0 12-20 12h-98q-20 0-20-12z',G)}
+${r(520,300,124,44,B,14)}
+${p('M414 334h336l22 118H392z',F)}${p('M402 398h360l10 54H392z',W)}${p('M402 398h360l2 9H400z',B)}${p('M392 452h380v24H392z',U)}${p('M690 334h60l22 118h-58z','#2a0d18','opacity=".08"')}
+${r(324,346,72,92,T,3)}${r(320,340,80,9,U,2)}${r(332,358,56,32,'#bd8063',2)}${r(332,396,56,32,'#bd8063',2)}${c(360,374,3,B)}${c(360,412,3,B)}
+${r(770,346,72,92,T,3)}${r(766,340,80,9,U,2)}${r(778,358,56,32,'#bd8063',2)}${r(778,396,56,32,'#bd8063',2)}${c(806,374,3,B)}${c(806,412,3,B)}
+${p('M338 250h44l12 46h-68z','#ffe2a0')}${r(357,296,6,38,K)}${r(346,334,28,6,K,3)}${p('M784 250h44l12 46h-68z','#ffe2a0')}${r(803,296,6,38,K)}${r(792,334,28,6,K,3)}
+${r(812,326,30,14,K,3)}${r(808,320,38,8,'#4a5361',4)}
+${r(884,104,196,118,'#1d222b',5)}${r(890,110,184,104,V,2)}${p('M890 180q44-38 92-10t92-20v64H890z',W)}${c(1032,140,13,B)}
+${r(866,296,232,160,T,3)}${r(860,288,244,10,U,2)}${r(874,306,106,142,'#6b3a26')}${r(988,306,102,142,'#bd8063',2)}${r(988,374,102,3,T)}
+${g(852,300,.92,'minibar').replace(/<ellipse[^>]*>/,'')}${g(983,300,.55,'kasa').replace(/<ellipse[^>]*>/,'')}${c(1039,412,3,B)}
+${g(932,206,.64,'ikram').replace(/<ellipse[^>]*>/,'')}
+${g(1068,92,.78,'bornoz').replace(/<ellipse[^>]*>/,'')}
+${g(1070,362,.8,'sehpa')}
+${g(238,440,.48,'terlik')}
+</svg>`+[['yatak',48.500,40],['nevresim',46,71],['komodin',30,79],['terlik',23.900,91],['telefon',69,62.500],['tv',82,31],['ikram',85.600,50],['minibar',78.700,71],['kasa',86.600,67],['bornoz',95.500,32],['sehpa',95.800,80]].map(([k,x,y])=>`<button class="spot" data-p="${k}" style="left:${x}%;top:${y}%" aria-label="${X[k][2]}"><span ${x>93?'style="left:auto;right:0;transform:none"':''}>${X[k][2]}</span></button>`).join('');
+
+$('depot').innerHTML=`<svg viewBox="0 0 600 400" role="img" aria-label="Otel ürünleriyle dolu depo rafları">${r(0,0,600,400,V)}${r(0,346,600,54,'#8f5a45')}
+${[120,232].map(y=>r(36,y,528,9,B,2)).join('')}${[36,296,554].map(x=>r(x,20,10,330,'#c98a1f')).join('')}
+${g(52,20,.72,'buklet')}${g(176,16,.72,'havlu')}${g(312,24,.7,'kasa')}${g(430,20,.72,'yastik')}
+${g(52,134,.7,'kimya')}${g(176,134,.7,'telefon')}${g(308,130,.74,'chafing')}${g(430,128,.72,'nevresim')}
+${g(40,216,.98,'kat')}${g(216,204,1.040,'bellboy')}${g(392,216,.98,'camasir')}</svg>`;
+
+let cat='',all=false,cart={};
+try{cart=JSON.parse(localStorage.getItem('otel-liste'))||{}}catch{}
+const fix=o=>Object.fromEntries(Object.entries(o||{}).filter(([k,v])=>X[k]&&v>0).map(([k,v])=>[k,Math.min(99999,Math.round(+v))]));
+cart=fix(cart);
+const nf=n=>n.toLocaleString('tr-TR'),low=s=>s.toLocaleLowerCase('tr');
+const unit=k=>k==='terlik'?'çift':/^(havlu|nevresim|buklet|dis|dikis|ikram)$/.test(k)?'takım':'adet';
+const btn=k=>`<button class="add ${cart[k]?'on':''}" data-add="${k}">${cart[k]?'Listede: '+nf(cart[k])+' '+unit(k):'Listeye ekle'}</button>`;
+
+$('cats').innerHTML=C.map(a=>`<button class="cat" data-c="${a[0]}" aria-pressed="false">${svg(a[2])}${a[1]}</button>`).join('');
+$('fcat').innerHTML=C.slice(0,6).map(a=>`<button class="lk" data-c="${a[0]}" data-go>${a[1]}</button>`).join('');
+
+function grid(){
+ const q=low($('q').value.trim());
+ const hit=I.filter(a=>(!cat||a[1]===cat)&&(!q||low([a[2],a[3],C.find(c=>c[0]===a[1])[1]].join(' ')).includes(q)));
+ const cut=!cat&&!q&&!all;
+ $('grid').innerHTML=(cut?hit.slice(0,12):hit).map(a=>`<article class="card"><button class="pic" data-p="${a[0]}" aria-label="${a[2]}, ayrıntılar">${svg(a[0])}</button><h3>${a[2]}</h3><p>${a[3]}</p>${btn(a[0])}</article>`).join('')||'<p class="none">Bu aramaya uyan ürün yok. Başka bir kelime deneyin.</p>';
+ $('count').textContent=hit.length+' ürün'+(cat?' · '+C.find(c=>c[0]===cat)[1]:'');
+ $('more').parentNode.hidden=!cut;$('more').parentNode.style.display=cut?'':'none';
+ document.querySelectorAll('.cat').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===cat));
+}
+function msg(){
+ const t=Object.entries(cart).map(([k,n])=>`- ${X[k][2]}: ${nf(n)} ${unit(k)}`).join('\n');
+ return `Merhaba, aşağıdaki ürünler için teklif almak istiyorum.\n${$('h1').value?'\nOtel: '+$('h1').value:''}${$('h2').value?'\nŞehir: '+$('h2').value:''}\n\n${t}${$('h3').value?'\n\nNot: '+$('h3').value:''}`;
+}
+const link=()=>$('wa').href='https://wa.me/?text='+encodeURIComponent(msg());
+function save(list=true){
+ try{localStorage.setItem('otel-liste',JSON.stringify(cart))}catch{}
+ const e=Object.entries(cart);
+ document.querySelectorAll('[data-n]').forEach(b=>b.textContent=e.length);
+ document.querySelectorAll('[data-add]').forEach(b=>b.outerHTML=btn(b.dataset.add));
+ if(list)$('ql').innerHTML=e.map(([k,n])=>`<li>${svg(k)}<div><b>${X[k][2]}</b><br><button class="rm" data-rm="${k}">Çıkar</button></div><div class="qty"><button data-d="${k}" data-v="-1" aria-label="Azalt">−</button><input id="n-${k}" data-q="${k}" inputmode="numeric" value="${n}" aria-label="${X[k][2]}, ${unit(k)}"><button data-d="${k}" data-v="1" aria-label="Artır">+</button></div></li>`).join('');
+ $('empty').hidden=!!e.length;$('qf').style.display=e.length?'':'none';link();
+}
+function show(k){
+ const a=X[k];
+ $('pi').innerHTML=`<div class="im">${svg(k,a[2])}</div><div class="tx"><h2 id="pt" style="font-size:28px;padding-right:40px">${a[2]}</h2><p style="margin-top:8px;color:var(--soft)">${a[3]}</p><dl>${Object.entries(a[4]).map(([x,y])=>`<dt>${x}</dt><dd>${y}</dd>`).join('')}</dl><div style="display:grid;gap:10px">${btn(k)}<button class="btn dark" data-open>Teklif listemi aç</button></div></div>`;
+ $('pd').open||$('pd').showModal();
+}
+let plan={};
+function calc(){
+ const [o,k,d,g]=[1,2,3,4].map(i=>+$('r'+i).value),geceler=Math.ceil(o*k*d/100*g);
+ $('o1').textContent=o;$('o2').textContent=k;$('o3').textContent='%'+d;$('o4').textContent=g+' gün';
+ plan={buklet:geceler,terlik:geceler,havlu:o*k*3,nevresim:o*3,minibar:o,kasa:o,kat:Math.ceil(o/15)};
+ const why={buklet:g+' günlük tüketim',terlik:g+' günlük tüketim',havlu:'Kişi başı üç takım',nevresim:'Oda başı üç takım',minibar:'Her odaya bir',kasa:'Her odaya bir',kat:'Her 15 odaya bir'};
+ $('res').innerHTML=Object.entries(plan).map(([k,n])=>`<li><div>${X[k][2]}<small>${why[k]}</small></div><div><b>${nf(n)}</b> ${unit(k)}</div></li>`).join('');
+}
+function openCart(){$('pd').close();save();$('qd').open||$('qd').showModal()}
+
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button,a');
+ if(e.target.tagName==='DIALOG')e.target.close();
+ if(!b)return;const s=b.dataset;
+ if(s.p)show(s.p);
+ if(s.add){cart[s.add]?openCart():(cart[s.add]=1,save())}
+ if('open' in s)openCart();
+ if('x' in s)b.closest('dialog').close();
+ if(s.c){cat=cat===s.c&&!('go' in s)?'':s.c;$('q').value='';grid();if('go' in s)$('urunler').scrollIntoView()}
+ if(s.rm){delete cart[s.rm];save()}
+ if(s.d){const n=(cart[s.d]||0)+ +s.v;n>0?cart[s.d]=n:delete cart[s.d];save()}
+ if(b.closest('#nav')){$('nav').classList.remove('open');$('menu').setAttribute('aria-expanded',false)}
+});
+$('menu').addEventListener('click',()=>$('menu').setAttribute('aria-expanded',$('nav').classList.toggle('open')));
+$('q').addEventListener('input',()=>{if($('q').value)cat='';grid()});
+$('more').addEventListener('click',()=>{all=true;grid()});
+$('hesap').addEventListener('input',calc);
+$('addall').addEventListener('click',()=>{Object.assign(cart,plan);openCart()});
+$('ql').addEventListener('input',e=>{const k=e.target.dataset.q,n=parseInt(e.target.value.replace(/\D/g,''));if(n>0){cart[k]=Math.min(n,99999);save(false)}});
+$('ql').addEventListener('change',()=>save());
+$('qf').addEventListener('input',link);
+$('qf').addEventListener('submit',e=>e.preventDefault());
+$('cp').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(msg());$('st').textContent='Liste kopyalandı.'}catch{$('st').textContent='Kopyalanamadı. WhatsApp düğmesini kullanın.'}});
+
+const ids=['r1','r2','r3','r4','h1','h2','h3','q'];
+const H=window.claude?.hot;
+function start(d){
+ if(d?.v){cart=fix(d.cart);cat=d.cat;all=d.all;ids.forEach(i=>{if(d.v[i]!=null)$(i).value=d.v[i]})}
+ calc();grid();save();if(innerWidth<760)$('stage').scrollLeft=d?.v?0:250;
+}
+H?.snapshot?.(()=>({cart,cat,all,v:Object.fromEntries(ids.map(i=>[i,$(i).value]))}));
+H?.ready?H.ready(start):start(H?.data);
+}
+</script>
+</body>
+</html>
