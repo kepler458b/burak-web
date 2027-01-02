@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>3A Otel Ürünleri | 3A Grup</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="canonical" href="https://www.3agrup.com.tr/">
+<meta name="description" content="Otel odası, banyo, kat hizmetleri ve restoran ekipmanlarını tek listede toplayıp teklif isteyin.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&display=swap">
+<style>
+:root{--wine:#e94c27;--wine2:#ff8a68;--blush:#0f1731;--brass:#ff8a68;--ink:#eef2fb;--soft:#a9b4d0;--line:#26314f;--bg:#0a1022;--card:#141d3a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;color-scheme:dark;overflow-x:clip}
+h1,h2,h3,.logo{font-family:Barlow,system-ui,sans-serif;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,4.4vw,52px);font-weight:600;letter-spacing:-.02em}
+h2{font-size:clamp(28px,3.4vw,42px);font-weight:600;letter-spacing:-.015em}
+h3{font-size:18px;font-weight:700;line-height:1.25}
+p{margin:0}a{color:inherit}
+.w{width:min(1240px,100% - 32px);margin-inline:auto}
+.band{padding-block:clamp(44px,6vw,84px)}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 24px;border-radius:99px;border:0;background:var(--wine);color:#0a1022;font-weight:500;text-decoration:none}
+.btn:hover{background:var(--wine2)}
+.btn.line{background:none;border:1.5px solid currentColor;color:inherit}
+.btn.line:hover{background:#ffffff14}
+.btn.dark{background:var(--ink);color:#0a1022}.btn.dark:hover{background:#fff}
+
+.top{background:var(--blush);color:var(--soft);font-size:14px}
+.top .w{display:flex;flex-wrap:wrap;gap:2px 24px;padding-block:8px}
+.top span:first-child{margin-right:auto}
+header{position:sticky;top:0;z-index:20;background:#0a1022f2;border-bottom:1px solid var(--line)}
+header .w{display:flex;align-items:center;gap:26px;min-height:70px}
+.logo{display:flex;align-items:center;gap:10px;font-size:22px;font-weight:600;text-decoration:none;margin-right:auto}
+.logo svg{width:36px;height:36px}
+nav{display:flex;gap:24px}
+nav a{text-decoration:none;font-weight:500;padding:10px 0}nav a:hover{text-decoration:underline;text-underline-offset:6px}
+.list{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:8px 18px;border:1px solid #46547c;border-radius:99px;background:none;color:var(--ink);font-weight:500;white-space:nowrap}
+.list b{background:var(--wine);color:#0a1022;border-radius:99px;min-width:26px;padding:1px 7px;text-align:center}
+.menu{display:none}
+
+.hero{background:radial-gradient(90% 90% at 72% 40%,#1d2b57,#0a1022 72%)}
+.hero .w{display:grid;grid-template-columns:1fr 1.45fr;gap:32px 48px;align-items:center}
+.hero p{margin-top:18px;color:var(--soft);font-size:18px;max-width:44ch}
+.act{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+#room svg{display:block;width:100%;height:auto}
+.tag{cursor:pointer}.tag text{font:500 15px Barlow,sans-serif;fill:#dfe7fa}.tag:hover text,.tag:focus-visible text{fill:#ff8a68}.tag:focus{outline:none}
+
+.cats{display:flex;flex-wrap:wrap;gap:4px 28px;margin:26px 0 22px;border-bottom:1px solid var(--line)}
+.cat{border:0;background:none;padding:10px 0 12px;min-height:44px;color:var(--soft);margin-bottom:-1px;border-bottom:2px solid transparent}
+.cat:hover{color:var(--ink)}
+.cat[aria-pressed=true]{color:var(--ink);font-weight:600;border-color:var(--ink)}
+.find{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;margin-bottom:20px}
+.find input{flex:1 1 280px;min-height:50px;border:1.5px solid #46547c;border-radius:4px;padding:10px 16px;background:var(--card)}
+.find output{color:var(--soft)}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:30px 18px}
+.card{display:flex;flex-direction:column}
+.pic{border:1px solid var(--line);padding:0;border-radius:14px;background:radial-gradient(80% 75% at 50% 38%,#2b3b6c,#121a35);display:block;width:100%;overflow:hidden}.pic img{display:block;width:100%;aspect-ratio:5/4;object-fit:cover}.pic:hover{border-color:#6f82b8}
+.pic svg{display:block;width:100%;height:auto;transition:transform .25s}
+.pic:hover svg{transform:scale(1.05)}
+.card h3{margin:12px 0 3px}.card p{font-size:15px;color:var(--soft);margin-bottom:12px}
+.add{margin-top:auto;min-height:44px;border:1px solid #46547c;border-radius:99px;background:none;color:var(--ink);font-weight:500;padding:8px 12px}
+.add:hover{background:#ffffff14}
+.add.on{background:var(--ink);color:#0a1022}
+.more{display:flex;justify-content:center;margin-top:34px}
+.none{grid-column:1/-1;padding:40px 0;text-align:center}
+
+.calc{background:var(--blush)}
+.calc .w{display:grid;grid-template-columns:1fr 1.25fr;gap:32px 64px}
+.calc label{display:block;font-weight:600;margin-top:22px}
+.calc label output{float:right;font:600 20px Barlow,sans-serif}
+input[type=range]{width:100%;height:44px;accent-color:#e94c27;margin:0;display:block}
+.res{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,2.6vw,32px)}
+.res ul{list-style:none;margin:0 0 20px;padding:0}
+.res li{display:grid;grid-template-columns:1fr auto;gap:0 14px;padding:11px 0;border-bottom:1px solid var(--line);align-items:center}
+.res li b{font:600 24px Barlow,sans-serif;font-variant-numeric:tabular-nums}
+.res small{font-size:14px;color:var(--soft);display:block}
+.note{font-size:14px;color:var(--soft);margin-top:14px}
+
+.proj{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:34px;list-style:none;padding:0}
+.proj li{padding:22px 22px 0 0;border-top:1px solid #46547c}
+.proj p{color:var(--soft);margin-top:6px}
+
+.about{background:var(--blush)}
+.about .w{display:grid;grid-template-columns:1fr 1.7fr;gap:24px 64px}
+.about p{color:var(--soft);max-width:65ch}.about p+p{margin-top:14px}
+.faq{display:grid;grid-template-columns:1fr 1.7fr;gap:24px 64px}
+details{border-bottom:1px solid #26314f}
+summary{cursor:pointer;font-weight:600;font-size:18px;padding:17px 34px 17px 0;list-style:none;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";position:absolute;right:6px;top:25px;width:9px;height:9px;border:solid var(--wine);border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+details[open] summary::after{transform:rotate(225deg);top:29px}
+details p{padding:0 34px 20px 0;color:var(--soft);max-width:68ch}
+
+footer{background:var(--bg);color:var(--soft);border-top:1px solid var(--line)}
+footer .g{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.2fr;gap:30px 48px;padding-block:clamp(40px,5vw,64px) 30px}
+footer h3{color:var(--ink);margin-bottom:10px}footer .logo{color:var(--ink);margin-bottom:12px}
+footer a,footer .lk{display:block;padding:5px 0;text-decoration:none;background:none;border:0;text-align:left;color:inherit}
+footer a:hover,footer .lk:hover{text-decoration:underline}
+.end{border-top:1px solid var(--line);padding-block:16px;font-size:14px}
+
+dialog{border:0;padding:0;color:var(--ink);background:var(--card)}
+dialog::backdrop{background:#050814c0}
+#pd{width:min(860px,100% - 24px);border:1px solid var(--line);border-radius:18px;max-height:92dvh;overflow:auto}
+#pd .in{display:grid;grid-template-columns:1fr 1fr}
+#pd .im{background:radial-gradient(80% 75% at 50% 38%,#2b3b6c,#121a35);display:grid;place-items:center}#pd .im svg{width:100%;height:auto}
+#pd .tx{padding:30px}
+#pd dl{display:grid;grid-template-columns:auto 1fr;gap:7px 18px;margin:18px 0 22px;font-size:15px}
+dt{color:var(--soft)}dd{margin:0;font-weight:500}
+.x{position:absolute;right:10px;top:10px;width:44px;height:44px;border:0;border-radius:50%;background:var(--card);font-size:26px;line-height:1}
+.x:hover{background:#ffffff1f}
+#qd{margin:0 0 0 auto;height:100dvh;max-height:none;width:min(480px,100%);max-width:none}
+#qd .in{padding:24px;min-height:100%;display:flex;flex-direction:column;gap:16px}
+#qd ul{list-style:none;margin:0;padding:0}
+#qd li{display:grid;grid-template-columns:64px 1fr auto;gap:4px 12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+#qd li svg{width:64px;background:var(--blush);border-radius:4px;display:block}
+#qd li b{line-height:1.25;font-weight:600}
+.qty{display:flex;align-items:center}
+.qty button{width:44px;height:44px;border:1px solid #46547c;background:var(--card);font-size:20px;border-radius:4px}
+.qty input{width:66px;height:44px;border:0;text-align:center;font-weight:600;background:none}
+.rm{border:0;background:none;padding:6px 0;color:var(--wine2);text-decoration:underline;font-size:14px;text-align:left;width:max-content;min-height:32px}
+.f{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.f label{font-size:14px;font-weight:600}.f .full{grid-column:1/-1}
+.f input,.f textarea{width:100%;min-height:46px;border:1.5px solid #46547c;border-radius:4px;padding:9px 12px;font-weight:400;font-size:16px;margin-top:4px;background:var(--card)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+@media(max-width:1020px){
+ nav{display:none;position:absolute;inset:100% 0 auto;background:#0a1022;flex-direction:column;gap:0;padding:8px 16px 16px;border-bottom:1px solid var(--line)}
+ nav.open{display:flex}nav a{padding:12px 0;border-bottom:1px solid var(--line)}
+ .menu{display:inline-flex;align-items:center;min-height:46px;border:1px solid #46547c;background:none;border-radius:99px;padding:8px 14px;font-weight:600}
+ header .w{gap:10px}
+ .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ footer .g{grid-template-columns:1fr 1fr}
+}
+@media(max-width:760px){
+ .tag{display:none}
+ .top span:first-child{display:none}
+ .hero .w,.calc .w,.about .w,.faq,#pd .in{grid-template-columns:minmax(0,1fr)}
+ .cats{flex-wrap:nowrap;overflow-x:auto;gap:24px;scrollbar-width:none}.cat{flex:none}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 12px}
+ .card h3{font-size:16px}.card p{font-size:14px}
+ .proj{grid-template-columns:minmax(0,1fr)}
+ .proj li{padding:16px 0 22px}
+ #pd .im svg{max-height:230px}#pd .tx{padding:20px}
+}
+@media(max-width:480px){.logo{font-size:19px}.logo svg{width:30px;height:30px}.list{padding:8px 11px}.list i{display:none}.menu{padding:8px 11px}footer .g{grid-template-columns:minmax(0,1fr)}.top .w{justify-content:space-between;gap:2px 10px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="top"><div class="w"><span>Otel, pansiyon ve apartlar için toptan tedarik</span><span>+90 507 643 08 96</span><span>info@3agrup.com.tr</span></div></div>
+<header><div class="w">
+ <a class="logo" href="#anasayfa"><svg viewBox="0 0 500 500" aria-hidden="true"><path fill="#eef2fb" d="M29 0H346L220 175Q262 186 297 219L267 261Q222 216 160 222 130 224 103 240L235 58H29zM51 308Q38 420 117 459L88 500Q18 455 0 377z"/><path fill="#e94c27" d="M437 93h63v406h-56V173L202 499h-67z"/></svg>Otel Ürünleri</a>
+ <nav id="nav"><a href="#urunler">Ürünler</a><a href="#hesap">Oda hesabı</a><a href="#proje">Otel projeleri</a><a href="#hakkimizda">Hakkımızda</a><a href="#sss">Sorular</a><a href="#iletisim">İletişim</a></nav>
+ <button class="list" data-open><span>Teklif<i style="font-style:normal"> listem</i></span><b data-n>0</b></button>
+ <button class="menu" id="menu" aria-expanded="false" aria-controls="nav">Menü</button>
+</div></header>
+
+<main id="anasayfa">
+<section class="hero">
+ <div class="w band">
+  <div><h1>Oteliniz için gereken her şey, tek listede</h1>
+  <p>Ürünleri seçin, adetleri girin, teklifinizi isteyin.</p>
+  <div class="act"><a class="btn" href="#urunler">Ürünleri incele</a><a class="btn line" href="#hesap">Adet hesapla</a></div></div>
+  <div id="room"></div>
+ </div>
+</section>
+
+<section class="band" id="urunler"><div class="w">
+ <h2>Ürünler</h2>
+ <div class="cats" id="cats"></div>
+ <div class="find"><label class="sr" for="q">Ürün ara</label><input id="q" type="search" placeholder="Ürün arayın: terlik, kasa, havlu…" autocomplete="off"><output id="count"></output></div>
+ <div class="grid" id="grid"></div>
+ <div class="more"><button class="btn dark" id="more">Tüm ürünleri göster</button></div>
+</div></section>
+
+<section class="band calc" id="hesap"><div class="w">
+ <div><h2>Adet hesaplama</h2>
+ <p style="margin-top:14px">Değerleri otelinize göre ayarlayın, miktarlar kendiliğinden değişir.</p>
+ <label for="r1">Oda sayısı<output id="o1"></output></label><input type="range" id="r1" min="5" max="250" step="5" value="40">
+ <label for="r2">Odadaki kişi sayısı<output id="o2"></output></label><input type="range" id="r2" min="1" max="4" value="2">
+ <label for="r3">Ortalama doluluk<output id="o3"></output></label><input type="range" id="r3" min="20" max="100" step="5" value="70">
+ <label for="r4">Buklet stoğu kaç gün yetsin<output id="o4"></output></label><input type="range" id="r4" min="15" max="120" step="15" value="30">
+ </div>
+ <div class="res"><ul id="res"></ul><button class="btn dark" id="addall" style="width:100%">Hepsini teklif listeme ekle</button>
+ <p class="note">Hesap varsayımları: her konuk için gecede bir buklet, kişi başı üç takım havlu, her 15 odaya bir kat arabası. Kesin miktar teklif sırasında netleşir.</p></div>
+</div></section>
+
+<section class="band" id="proje"><div class="w">
+ <h2>Otel projeleri</h2>
+ <p style="margin-top:12px;max-width:65ch;color:var(--soft)">Tek tek ürün aramak yerine oda planınızı gönderin. Mobilyadan buklete bütün kalemler birlikte planlansın.</p>
+ <ol class="proj">
+  <li><h3>Planı alırız</h3><p>Oda tipleri, kat planı ve bütçe aralığı konuşulur.</p></li>
+  <li><h3>Örnek oda kurulur</h3><p>Seçilen ürünler tek odada denenir, renk ve ölçü onaylanır.</p></li>
+  <li><h3>Üretim ve logo baskısı</h3><p>Mobilya üretilir, buklet ve tekstil otelin logosuyla hazırlanır.</p></li>
+  <li><h3>Kat kat teslimat</h3><p>Ürünler montaj sırasına göre odalara yerleştirilir.</p></li>
+ </ol>
+</div></section>
+
+<section class="band about" id="hakkimizda"><div class="w">
+ <h2>Hakkımızda</h2>
+ <div><p>3A Otel Ürünleri, 3A Grup çatısı altında otel ve konaklama işletmelerine ürün tedarik eder. Grubun iki şirketi daha var: 3A Ambalaj fason paketleme ve lojistik, 3A Petrokimya petrokimyasal hammadde alanında çalışır.</p>
+ <p>3A Ambalaj'ın set yapımı, shrink paketleme, kolileme ve etiketleme hizmetleri, buklet ürünlerinin otele özel hazırlanmasında da kullanılabilir.</p></div>
+</div></section>
+
+<section class="band" id="sss"><div class="w faq">
+ <h2>Sık sorulan sorular</h2>
+ <div>
+ <details open><summary>Sitede neden fiyat yazmıyor?</summary><p>Fiyat; adede, logo baskısına ve teslimat yerine göre değişir. Listenizi gönderdiğinizde bütün kalemler için tek teklif hazırlanır.</p></details>
+ <details><summary>En az kaç adet sipariş verebilirim?</summary><p>Ekipman ve mobilyada tek adet istenebilir. Buklet ürünleri koli ile satılır, koli adedi ürün sayfasında yazar.</p></details>
+ <details><summary>Ürünlere otelimizin logosu basılır mı?</summary><p>Buklet, terlik, havlu ve bornozda logo çalışması yapılabilir. Logonuzu teklif aşamasında iletmeniz yeterlidir.</p></details>
+ <details><summary>Sipariş vermeden numune görebilir miyim?</summary><p>Buklet ve tekstil ürünlerinde numune isteyebilirsiniz. Teklif notuna hangi ürünleri görmek istediğinizi yazın.</p></details>
+ <details><summary>Şehir dışına gönderim var mı?</summary><p>Küçük siparişler kargoyla, mobilya ve büyük ekipman nakliyeyle gönderilir. Nakliye bedeli teklifte ayrıca gösterilir.</p></details>
+ </div>
+</div></section>
+</main>
+
+<footer id="iletisim"><div class="w">
+ <div class="g">
+ <div><div class="logo"><svg viewBox="0 0 500 500" aria-hidden="true"><path fill="#eef2fb" d="M29 0H346L220 175Q262 186 297 219L267 261Q222 216 160 222 130 224 103 240L235 58H29zM51 308Q38 420 117 459L88 500Q18 455 0 377z"/><path fill="#e94c27" d="M437 93h63v406h-56V173L202 499h-67z"/></svg>Otel Ürünleri</div><p>Otel ekipmanları, buklet, tekstil ve mobilya tedariki.</p></div>
+ <div><h3>Ürünler</h3><div id="fcat"></div></div>
+ <div><h3>Kurumsal</h3><a href="#hakkimizda">Hakkımızda</a><a href="#proje">Otel projeleri</a><a href="#hesap">Oda hesabı</a><a href="#sss">Sorular</a><a href="https://www.3agrup.com.tr/3a-ambalaj/">3A Ambalaj</a><a href="https://www.3agrup.com.tr/3a-petrokimya/">3A Petrokimya</a><a href="https://www.3agrup.com.tr/kvkk/">KVKK</a></div>
+ <div><h3>İletişim</h3><a href="tel:+905076430896">+90 507 643 08 96</a><a href="mailto:info@3agrup.com.tr">info@3agrup.com.tr</a><p style="padding:5px 0">Aydınlı, Mektep Sokak, No:24/A, Tuzla / İstanbul</p></div>
+ </div>
+ <p class="end">© 2027 3A Grup. Ürün görselleri ve özellikleri örnektir, kesin bilgiler teklifte bildirilir.</p>
+</div></footer>
+
+<dialog id="pd" aria-labelledby="pt"><div class="in" id="pi"></div><button class="x" data-x aria-label="Kapat">×</button></dialog>
+<dialog id="qd" aria-labelledby="qt"><div class="in">
+ <h2 id="qt" style="font-size:28px;padding-right:44px">Teklif listem</h2>
+ <div id="empty"><p>Listeniz boş. Ürünlerden ekleyin ya da oda hesabını kullanın.</p></div>
+ <ul id="ql"></ul>
+ <form id="qf" class="f">
+  <label for="h1">Otel adı<input id="h1" autocomplete="organization"></label>
+  <label for="h2">Şehir<input id="h2" autocomplete="address-level2"></label>
+  <label for="h3" class="full">Not<textarea id="h3" rows="2" placeholder="Logo baskısı, teslim tarihi, numune isteği…"></textarea></label>
+  <a class="btn full" id="wa" target="_blank" rel="noopener">WhatsApp ile gönder</a>
+  <button class="btn line full" type="button" id="cp">Listeyi metin olarak kopyala</button>
+  <p class="full note" id="st" role="status" style="margin:0">Mesaj WhatsApp'ta açılır. Siz göndermeden iletilmez.</p>
+ </form>
+</div><button class="x" data-x aria-label="Kapat">×</button></dialog>
+
+<script>
+(async()=>{
+const $=i=>document.getElementById(i);
+const FL={W:['#7087c4','#2f4074'],V:['#8ea4de','#475d97'],B:['#c3d1f0','#7488b8'],S:['#f2f6ff','#8f9fc0'],D:['#a5b3d0','#596a90'],K:['#6b7cae','#2a3760'],F:['#ffffff','#c8d3ea'],T:['#8c9dc8','#4a5b88'],U:['#6c7dac','#34436c'],P:['#d5dff5','#8c9ec8'],G:['#dbe4f6','#a6b5d6'],O:['#ff8d63','#e23f18'],L:['#f4f8ff','#a9c1f5']};
+document.body.insertAdjacentHTML('afterbegin',`<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>${Object.entries(FL).map(([k,[a,b]])=>`<linearGradient id="g${k}" x1="0" y1="0" x2="1" y2=".9"><stop stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`).join('')}<radialGradient id="glow"><stop stop-color="#bcd0ff" stop-opacity=".55"/><stop offset="1" stop-color="#bcd0ff" stop-opacity="0"/></radialGradient></defs></svg>`);
+const [W,V,B,S,D,K,F,T,U,P,G,O,Lt]=[...'WVBSDKFTUPGOL'].map(k=>`url(#g${k})`);
+const flat=f=>f.startsWith('url')?FL[f[6]][f[6]==='K'?0:1]:f;
+const r=(x,y,w,h,f,q=0,e='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${q}" fill="${f}" ${e}/>`+(w>=22&&h>=10&&f.startsWith('url')&&!e?`<rect x="${x+Math.min(q,w/3)+1}" y="${y+1}" width="${w-2*Math.min(q,w/3)-2}" height="1.3" rx=".6" fill="#fff" opacity=".55"/>`:'');
+const c=(x,y,q,f,e='')=>`<circle cx="${x}" cy="${y}" r="${q}" fill="${f}" ${e}/>`;
+const p=(d,f,e='')=>`<path d="${d}" fill="${f}" ${e}/>`;
+const l=(d,s,w=4)=>`<path d="${d}" fill="none" stroke="${flat(s)}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`+(w>=5?`<path d="${d}" fill="none" stroke="#fff" stroke-opacity=".4" stroke-width="${w/5}" stroke-linecap="round" stroke-linejoin="round" transform="translate(-${w/6} -${w/6})"/>`:'');
+const sh=(x,w,y=138)=>`<ellipse cx="${x}" cy="${y+1}" rx="${w+12}" ry="8" fill="none" stroke="#8fb0ff" stroke-opacity=".4"/><ellipse cx="${x}" cy="${y}" rx="${w}" ry="5.500" fill="#050916" opacity=".6"/>`;
+const wh=(x,y=132,q=7)=>c(x,y,q,K)+c(x,y,q*.4,S);
+const bot=(x,y,w,h,f,cap=W)=>r(x+w*.3,y-12,w*.4,14,cap,2)+r(x,y,w,h,f,6)+r(x+w*.72,y+3,w*.28-2,h-6,'#0000001a',4)+r(x+w*.14,y+h*.4,w*.56,h*.3,F,2);
+const A={
+minibar:sh(100,48)+r(58,22,84,114,K,6)+r(64,28,72,102,'#2b3760',4)+r(70,34,60,90,'#e6efff',3)+r(70,62,60,3,D)+r(70,93,60,3,D)+[76,90,104,117].map((x,i)=>r(x,44,8,18,[W,B,V,T][i],2)+r(x+2,39,4,7,[W,B,V,T][i],1)).join('')+[76,92,108].map((x,i)=>r(x,76,11,17,[B,P,S][i],2)).join('')+r(76,104,46,19,F,2)+r(132,58,4,40,S,2),
+kasa:sh(100,60,128)+r(44,42,112,84,K,6)+r(52,50,96,68,'#35436f',4)+r(62,60,38,22,'#0a1022',3)+`<text x="81" y="76" text-anchor="middle" font-size="14" font-family="monospace" fill="#ff8d63">2580</text>`+[0,1,2,3,4,5].map(i=>c(67+i%3*14,92+(i/3|0)*12,4,S)).join('')+c(126,86,13,S)+c(126,86,8,D)+r(124,70,4,32,F,2),
+ikram:sh(100,76,130)+p('M24 116h152l-8 12H32z',U)+r(22,110,156,7,T,3)+p('M52 52h44l8 58H44z',S)+p('M82 52h14l8 58H88z',D)+r(56,44,36,9,K,4)+c(74,42,4,K)+l('M102 60c20 0 20 38 4 42',K,7)+p('M52 62l-12-6 6 20z',S)+p('M122 90h24v14q0 6-6 6h-12q-6 0-6-6z',F)+l('M146 94q10 1 0 11',F,4)+r(154,92,8,18,B,1)+r(163,92,8,18,P,1),
+kurutma:sh(104,44,140)+p('M44 42h72a26 26 0 0 1 0 54H44z',W)+p('M44 70h94a26 26 0 0 1-22 26H44z','#00000030')+r(34,38,14,62,K,3)+c(116,69,15,V)+c(116,69,8,K)+p('M94 92h26l8 42h-24z',V)+r(106,104,8,14,B,3)+l('M118 134c20 8 30-4 46 2',K,4),
+telefon:sh(100,62,128)+p('M48 72h104l12 54H36z',K)+r(48,54,104,18,'#2b3760',8)+r(44,50,30,22,K,8)+r(126,50,30,22,K,8)+[0,1,2,3,4,5,6,7,8].map(i=>r(84+i%3*12,82+(i/3|0)*12,9,8,S,2)).join('')+r(128,84,20,10,B,2)+r(50,84,22,26,F,2),
+tv:sh(100,40,140)+r(20,28,160,94,'#141c36',5)+r(25,33,150,82,V,2)+p('M25 92q34-30 70-8t80-16v47H25z',W)+c(140,56,11,B)+r(92,122,16,12,K)+r(70,133,60,5,K,2),
+sehpa:sh(100,64)+l('M52 92l92 44M148 92L56 136',T,6)+r(44,86,112,7,U,3)+r(58,40,84,46,W,7)+l('M86 40v-9h28v9',K,4)+r(72,40,6,46,B)+r(122,40,6,46,B),
+kilit:r(66,14,68,132,'#2b3a66',0)+r(80,22,40,112,S,8)+r(110,22,10,112,D,5)+r(86,30,28,34,K,4)+c(100,47,7,B)+c(100,84,7,K)+r(54,80,48,9,K,4)+r(128,40,46,30,F,4,'transform="rotate(-12 150 55)"')+r(128,46,46,6,W,0,'transform="rotate(-12 150 55)"'),
+aski:[0,18,36].map((y,i)=>l(`M100 ${46+y}v-8q10-3 8-11t-12-4`,D,4)+p(`M100 ${44+y}l56 30q4 8-4 8H48q-8 0-4-8zM100 ${56+y}l-34 18h68z`,[U,T,'#a3b2da'][i],'fill-rule="evenodd"')).join(''),
+buklet:sh(100,76,130)+bot(38,52,28,76,P)+bot(74,42,30,86,W,B)+bot(112,52,28,76,B)+r(146,100,26,28,F,3)+r(146,110,26,7,W),
+sabun:sh(100,64,124)+r(42,72,76,48,F,12)+r(42,104,76,16,G,8)+`<text x="80" y="101" text-anchor="middle" font-size="15" font-weight="700" font-family="sans-serif" fill="#33446f">OTEL</text>`+r(106,90,54,32,P,4)+r(124,90,14,32,W)+c(54,54,8,F)+c(70,44,5,F)+c(40,42,4,F),
+terlik:sh(100,66,132)+[62,138].map(x=>`<ellipse cx="${x}" cy="82" rx="27" ry="50" fill="${G}"/><ellipse cx="${x}" cy="80" rx="23" ry="46" fill="#fff"/>`+p(`M${x-26} 78q0-46 26-46t26 46q-26 14-52 0z`,F,'stroke="#aab9dc" stroke-width="2"')+c(x,58,8,W)).join(''),
+dis:sh(100,60,132)+r(46,26,44,104,F,4)+r(46,44,44,22,W)+l('M112 34v92',B,7)+r(105,28,12,24,F,3)+[0,1,2,3].map(i=>r(117,30+i*6,8,4,S,1)).join('')+p('M138 50h24l-4 74h-16z',P)+r(141,122,18,10,W,2),
+dikis:sh(100,60,126)+p('M40 46h56v76H40z',W)+p('M96 46h64v76H96z',F)+[B,P,V,K].map((f,i)=>r(106,56+i*14,34,8,f,3)).join('')+l('M150 56v56',D,3)+c(68,84,14,V)+c(68,84,4,B),
+dispenser:r(28,18,144,8,S,3)+[40,82,124].map((x,i)=>r(x,46,36,82,[W,B,P][i],6)+r(x+7,74,22,26,F,2)+r(x+14,32,8,16,K)+r(x+4,28,22,7,K,3)+r(x-2,104,40,7,S,2)).join(''),
+nevresim:sh(100,78,134)+r(26,98,148,32,F,8)+r(26,114,148,16,G,8)+r(32,72,136,28,F,8)+r(32,86,136,14,G,7)+r(40,40,56,34,F,12)+r(104,40,56,34,F,12)+r(60,72,18,58,W),
+havlu:sh(100,64,136)+[[104,W],[78,F],[52,P]].map(([y,f])=>r(42,y,116,28,f,13)+l(`M56 ${y+14}h88`,'#0000001c',3)).join('')+r(66,26,68,26,F,12)+c(79,39,9,G)+c(79,39,4,F),
+bornoz:sh(100,34,148)+l('M100 20v-8',K,4)+p('M84 20h32l34 22 10 64-20 4-10-44 6 78H64l6-78-10 44-20-4 10-64z',F)+p('M84 20l16 40 16-40 8 5-22 56-26-56z',P)+r(66,78,68,10,W)+l('M94 88l-4 30',W,6)+p('M100 88v56',F)+l('M100 90v54',G,3),
+yastik:sh(100,74,128)+p('M30 92q0-8 12-8h116q12 0 12 8-5 16 0 30-60 8-140 0 6-14 0-30z',F)+p('M36 50q0-9 12-8 52-7 104 0 12-1 12 8-5 16 0 32-62 9-128 0 6-16 0-32z',F,'stroke="#b9c6e4" stroke-width="2"')+p('M36 82q66 9 128 0l-2-10q-62 9-124 0z',G),
+yatak:sh(100,84,140)+r(26,28,148,78,W,8)+[26,63,100,137].map(x=>l(`M${x+37} 32v60`,V,2)).join('')+r(42,70,52,24,F,9)+r(106,70,52,24,F,9)+p('M30 88h140l6 34H24z',F)+p('M27 104h146l3 18H24z',B)+r(24,120,152,14,U,3),
+komodin:sh(100,50)+r(56,64,88,68,T,4)+r(52,58,96,8,U,2)+r(64,72,72,24,'#8596c4',2)+r(64,100,72,24,'#8596c4',2)+c(100,84,3,B)+c(100,112,3,B)+p('M84 20h32l8 24H76z',B)+r(97,44,6,14,K),
+masa:sh(100,80)+r(24,64,152,9,U,2)+r(30,73,8,64,T)+r(162,73,8,64,T)+r(108,73,54,22,T)+c(135,84,3,B)+r(70,86,46,8,W,4)+r(72,94,42,6,V)+l('M78 100l-4 36M108 100l4 36',K,4)+p('M44 34l20-8 8 14-16 7z',B)+l('M58 42l-8 20',K,4),
+berjer:sh(100,56)+p('M60 30q40-14 80 0l6 64H54z',W)+p('M60 84h80v34H60z',V)+r(42,68,22,54,W,10)+r(136,68,22,54,W,10)+l('M58 120l-4 16M142 120l4 16',U,6)+r(78,62,44,28,B,8),
+dolap:sh(100,62,146)+r(40,16,120,128,U,3)+r(45,21,52,118,T)+r(102,21,53,118,'#263358')+l('M104 36h50',S,4)+p('M112 40h16l4 50h-24z',F)+p('M134 40h14l4 42h-20z',B)+r(90,70,4,24,B,2)+r(108,112,40,20,W,3),
+ayna:l('M56 130v-46h30',D,7)+r(46,68,18,62,S,4)+c(118,68,46,D)+c(118,68,41,'#c9d9fb')+p('M88 88l46-50 12 8-46 50z',F,'opacity=".7"')+c(118,68,43,'none','stroke="#fff" stroke-width="4"'),
+sabunluk:r(66,18,68,106,F,10)+r(66,92,68,32,G,10)+r(78,34,44,44,W,6)+p('M100 42q12 16 0 26-12-10 0-26z',B)+r(86,120,28,10,K,3)+p('M100 134q7 9 0 14-7-5 0-14z',P),
+havluluk:r(28,34,10,74,S,3)+r(162,34,10,74,S,3)+r(28,42,144,7,D,3)+r(28,64,144,7,D,3)+r(28,86,144,7,D,3)+r(50,26,62,17,F,7)+r(56,86,50,54,W)+r(56,128,50,5,B)+r(116,64,38,50,P),
+tutunma:r(34,26,24,24,S,6)+r(34,104,24,24,S,6)+l('M46 38h64q32 0 32 34t-32 34H46',D,13)+l('M46 35h64q34 0 35 36',F,3)+r(74,98,30,16,K,5),
+kat:sh(100,78,142)+r(36,34,92,8,K,2)+r(36,70,92,6,D)+r(36,104,92,6,D)+r(34,34,6,92,K)+r(124,34,6,92,K)+r(46,18,30,16,F,3)+r(80,22,38,12,P,3)+r(44,52,34,18,F,4)+r(82,48,34,22,W,4)+r(44,84,34,20,B,3)+bot(88,84,14,20,V)+p('M130 46h42l-6 72h-32z',W)+r(128,42,46,7,K,3)+r(30,124,142,7,K,2)+wh(48,138)+wh(152,138),
+camasir:sh(100,66,144)+p('M44 52h112l-12 68H56z',F)+p('M132 52h24l-12 68h-18z',G)+r(38,46,124,9,S,4)+p('M56 46q10-22 34-14 24-14 52 14z',P)+r(52,120,96,7,D,2)+wh(64,136)+wh(136,136),
+bellboy:sh(100,62,146)+l('M46 118V56q0-40 54-40t54 40v62',B,7)+r(38,116,124,12,W,3)+c(100,14,6,B)+r(56,78,44,38,V,4)+l('M70 78v-7h16v7',K,4)+r(104,60,36,56,K,5)+l('M112 68v40M122 68v40M132 68v40',D,2)+l('M60 24h80',B,4)+wh(54,138,9)+wh(146,138,9),
+zil:sh(100,60,124)+p('M50 100a50 50 0 0 1 100 0z',B)+p('M112 52a50 50 0 0 1 38 48h-22q0-30-16-48z','#6b7dab')+r(42,100,116,10,W,4)+r(36,110,128,10,K,4)+r(95,38,10,14,K)+c(100,36,8,S)+l('M66 86q4-18 18-26','#fff3',5),
+bariyer:sh(48,24,138)+sh(152,24,138)+[48,152].map(x=>r(x-4,40,8,94,B)+c(x,34,10,B)+r(x-20,130,40,8,'#6b7dab',4)).join('')+l('M54 52q46 50 92 0',W,11)+l('M54 50q46 50 92 0',V,3),
+chafing:sh(100,72,138)+p('M40 72a60 40 0 0 1 120 0z',S)+p('M128 40q28 10 32 32h-22q0-18-10-32z',D)+r(90,26,20,8,K,3)+r(30,72,140,9,D,3)+r(38,81,124,20,S,3)+l('M44 101l-6 34M156 101l6 34M40 126h120',K,5)+r(80,114,40,12,K,2)+p('M100 114q-7-7 0-14 7 7 0 14z',B),
+sebil:sh(100,60,140)+[40,106].map((x,i)=>r(x,34,54,78,F,6,'opacity=".8"')+r(x+4,54,46,54,[B,P][i],4)+r(x-2,26,58,10,K,3)+r(x+23,102,9,12,S,2)+r(x+6,112,42,24,W,3)+c(x+16,72,6,F,'opacity=".6"')+c(x+34,86,5,F,'opacity=".6"')).join(''),
+servis:sh(100,66,142)+l('M40 30v100M160 30v100',D,6)+[44,80,116].map(y=>r(36,y,128,7,S,2)).join('')+p('M70 44a22 20 0 0 1 44 0z',B)+c(92,23,3,B)+[0,1,2].map(i=>r(124,36-i*5,28,4,F,2)).join('')+r(54,62,16,18,F,2)+r(76,62,16,18,F,2)+r(108,100,36,16,W,2)+wh(44,138)+wh(156,138),
+mama:sh(100,46,146)+l('M74 60L60 144M126 60l14 84M68 112h64',T,7)+r(70,22,60,46,U,6)+r(78,30,44,28,T,4)+r(56,68,88,10,F,4)+r(82,78,36,10,W,3),
+zemin:sh(100,76,142)+p('M44 78h86q20 0 20 24v22H44z',W)+p('M56 46h60v34H56z',V)+r(64,54,26,14,F,2)+l('M48 82L28 34h-10',K,6)+r(36,124,126,10,K,4)+wh(66,134,11)+r(118,130,46,10,B,4)+c(132,98,8,B),
+paspas:sh(100,68,142)+p('M50 88h74l-8 42H58z',B)+r(46,80,82,10,'#6b7dab',3)+r(104,62,28,24,K,3)+l('M84 84L150 12',S,5)+p('M70 76h28l6 22H62z',F)+wh(66,136)+wh(110,136)+p('M140 100h28v34h-28z',W),
+levha:sh(100,48,142)+p('M78 20h44l22 118h-22l-4-12H82l-4 12H56z',B)+p('M100 42l26 50H74z',F)+r(97,58,6,18,W,2)+c(100,83,3.500,W)+r(80,102,40,6,W,2),
+kimya:sh(100,70,136)+p('M46 54h22l20 14v64H36V64z',W)+r(48,42,16,13,B,2)+r(44,82,36,28,F,2)+p('M108 74h32v58h-32z',P)+r(114,92,20,22,F,2)+r(118,60,12,15,K)+p('M108 50h30v10h-22l-4 10z',K)+bot(150,86,20,46,B)
+};
+Object.assign(A,{
+buklet:sh(100,74,132)+[[36,56,32,76,P,K],[76,38,34,94,V,K],[118,56,32,76,F,K]].map(([x,y,w,h,f,k],i)=>r(x+w/2-7,y-15,14,11,k,2)+p(`M${x} ${y+12}q0-12 ${w/2-7}-14h14q${w/2-7} 2 ${w/2-7} 14v${h-18}q0 6-6 6H${x+6}q-6 0-6-6z`,f)+r(x+3,y+14,4,h-26,'#ffffff66',2)+r(x+w-6,y+14,3,h-26,'#00000022',1)+r(x+8,y+h*.38,w-16,h*.34,i===1?F:W,2)+r(x+12,y+h*.47,w-24,2,i===1?W:F,1)+r(x+12,y+h*.55,w-28,2,O,1)).join('')+r(158,108,20,24,K,3)+r(158,114,20,8,S,0),
+sabun:sh(100,64,128)+p('M34 92q0-18 20-20h62q20 2 20 20v20q0 14-18 14H52q-18 0-18-14z',G)+p('M34 90q0-18 20-18h62q20 0 20 18 0 16-18 16H52q-18 0-18-16z',F)+p('M50 89q0-9 10-9h50q10 0 10 9t-10 9H60q-10 0-10-9z',G)+`<text x="85" y="94.500" text-anchor="middle" font-size="14" font-weight="600" font-family="Barlow,sans-serif" letter-spacing="2" fill="#33446f">3A</text>`+p('M128 100l42-8v28l-42 8z',V)+p('M128 100l42-8-8-6-40 8z',B)+p('M144 97l10-2v28l-10 2z',F)+[[46,52,9],[62,40,5.500],[34,38,4]].map(([x,y,q])=>c(x,y,q,'#ffffff2b','stroke="#dfe9ff" stroke-width="1.2"')+c(x-q*.35,y-q*.35,q*.2,'#fff')).join(''),
+terlik:sh(100,70,134)+[[64,-7],[136,7]].map(([x,a])=>`<g transform="rotate(${a} ${x} 84)">`+p(`M${x-24} 54q0-34 24-34t24 34q0 18-4 36 4 42-20 42t-20-42q-4-18-4-36z`,D,'transform="translate(0 4)"')+p(`M${x-24} 54q0-34 24-34t24 34q0 18-4 36 4 42-20 42t-20-42q-4-18-4-36z`,F)+p(`M${x-14} 92q14 6 28 0 3 32-14 32t-14-32z`,G)+p(`M${x-26} 76q-4-60 26-60t26 60q-26 16-52 0z`,P)+p(`M${x-26} 76q26 16 52 0l-.5-6q-26 15-51 0z`,W)+`<text x="${x}" y="52" text-anchor="middle" font-size="13" font-weight="600" font-family="Barlow,sans-serif" fill="#33446f">3A</text></g>`).join(''),
+dis:sh(100,62,134)+p('M36 34l44-6v100l-44 6z',V)+p('M80 28l12 6v98l-12-4z',W)+p('M36 58l44-5v26l-44 5z',F)+`<text x="58" y="75" text-anchor="middle" font-size="13" font-weight="600" font-family="Barlow,sans-serif" fill="#33446f" transform="rotate(-6 58 75)">DENTAL</text>`.replace('font-size="13"','font-size="9.500"')+p('M112 60h8l2 68q0 5-6 5t-6-5z',B)+r(110,28,12,34,F,4)+[0,1,2,3,4].map(i=>r(122,31+i*5.500,8,3.500,i%2?P:S,1)).join('')+p('M142 46h28l-6 76h-16z',F)+p('M143 60h26l-1 14h-24z',O)+r(147,122,18,11,K,2)+r(142,42,28,5,D,1),
+dikis:sh(100,62,128)+p('M34 50l60-8v80l-60 8z',V)+p('M94 42l66 8v80l-66-8z',F)+p('M94 42l10 1v80l-10-1z','#00000018')+c(64,86,17,W)+c(64,86,13,V)+[[-4,-4],[4,-4],[-4,4],[4,4]].map(([a,b])=>c(64+a,86+b,2,'#141c36')).join('')+[O,B,W,P].map((f,i)=>r(112,56+i*15,26,11,f,2)+[1,2,3].map(j=>r(112+j*6.500,56+i*15,1,11,'#00000026')).join('')).join('')+l('M148 62v52',D,2)+c(148,61,2.200,'#141c36'),
+nevresim:sh(100,80,136)+[[104,F,28],[80,P,26],[58,F,24]].map(([y,f,h],i)=>p(`M${26+i*3} ${y+10}q0-10 12-10h${124-i*6}q12 0 12 10v${h-18}q0 10-12 10H${38+i*3}q-12 0-12-10z`,f)+l(`M${34+i*3} ${y+h-8}h${130-i*6}`,'#7f92bf',1.200)+l(`M${34+i*3} ${y+h-14}h${130-i*6}`,'#a9b8d8',1)).join('')+p('M44 56q-6-16 4-26 22-6 46 0 8 10 2 26-26 6-52 0z',F)+p('M106 56q-6-16 4-26 22-6 46 0 8 10 2 26-26 6-52 0z',G)+p('M90 58h20v74H90z',W)+r(90,86,20,14,O,1),
+havlu:sh(100,66,138)+[[108,V],[82,F],[56,P]].map(([y,f])=>p(`M44 ${y}h104q14 2 14 14t-14 14H44q-10-2-10-14t10-14z`,f)+p(`M148 ${y}q14 2 14 14t-14 14q8-4 8-14t-8-14z`,'#0000001f')+l(`M46 ${y+14}h94`,'#00000026',1.500)+r(58,y+1,10,26,'#ffffff2e')+r(70,y+1,2,26,'#ffffff2e')).join('')+r(60,28,80,28,F,14)+c(74,42,14,G)+p('M74 32a10 10 0 1 1-9 14 7 7 0 1 0 8-9 4 4 0 1 1-3 5','none','stroke="#7f92bf" stroke-width="1.6"'),
+bornoz:l('M100 22v-8q0-5 6-4',S,2.500)+p('M84 22q-24 6-36 20l-16 66 20 6 14-44-4 76h76l-4-76 14 44 20-6-16-66q-12-14-36-20z',F)+p('M66 70l-4 76h14l2-62zM134 70l4 76h-14l-2-62z',G)+p('M84 22l16 44 16-44 10 5-20 62h-12L74 27z',P)+p('M100 66l-6 23h12z',G)+p('M65 84h70l1 11H64z',V)+p('M92 93l-8 38 7 2 9-38z',V)+p('M102 93l4 32 7-1-5-31z',W)+r(118,58,12,8,'#00000014',1)+`<text x="124" y="66" text-anchor="middle" font-size="9" font-weight="600" font-family="Barlow,sans-serif" fill="#33446f">3A</text>`,
+yastik:sh(100,76,130)+p('M26 90q-4-12 12-12 62 8 124 0 16 0 12 12-6 14 0 28 2 12-12 11-62-8-124 0-14 1-12-11 6-14 0-28z',G)+p('M28 46q-5-14 12-14 60 9 120 0 17 0 12 14-7 18 0 38 3 13-13 12-59-9-118 0-16 1-13-12 7-20 0-38z',F)+p('M60 42q-8 22 0 44M140 42q8 22 0 44M84 52q16 8 32 0','none','stroke="#b9c6e4" stroke-width="1.5" stroke-linecap="round"')+p('M33 88q-4 6 1 8 66-9 132 0 5-2 1-8-67 9-134 0z','#8fa2cc40'),
+minibar:sh(100,50,140)+r(54,16,92,122,K,8)+r(60,22,80,110,'#0a1022',5)+r(63,25,74,104,Lt,3)+r(63,25,74,104,'url(#glow)',3)+[58,92].map(y=>r(63,y,74,2.500,D)).join('')+[[69,W],[82,F],[95,O],[108,V],[121,P]].map(([x,f])=>p(`M${x} 58v-17q0-3 3-5v-7h4v7q3 2 3 5v17z`,f)+r(x+1.500,45,7,6,'#ffffffb0')).join('')+[[69,V],[83,P],[97,W],[111,B]].map(([x,f])=>r(x,73,11,19,f,2.500)+r(x+2,72,7,2,S,1)).join('')+r(69,102,62,24,'#ffffff70',3)+[[76,F],[90,P],[104,F]].map(([x,f])=>r(x,108,11,16,f,2)).join('')+p('M66 27h20l-34 90v-76z'.replace('M66 27h20l-34 90v-76z','M68 27h22L64 106V38z'),'#ffffff2e')+r(139,56,4,46,S,2)+c(100,135,1.600,'#ff8d63')
+});
+const ASKI=['bornoz','aski','ayna','dispenser','kilit','sabunluk','havluluk','tutunma'];
+A.kutu=sh(100,54,132)+p('M50 62l50-18 50 18v52l-50 18-50-18z',W)+p('M50 62l50 18v52l-50-18z',V)+p('M50 62l50-18 50 18-50 18z',B);
+const esc=t=>String(t).replace(/[&<>"']/g,m=>'&#'+m.charCodeAt()+';');
+const DATA=await (await fetch('otel-urunleri.json')).json();
+const C=DATA.kategoriler.map(k=>[esc(k.id),esc(k.ad)]);
+const I=DATA.urunler.map(u=>[esc(u.id),esc(u.kategori),esc(u.ad),esc(u.kisa),Object.fromEntries(Object.entries(u.ozellik||{}).map(([a,b])=>[esc(a),esc(b)])),u.foto&&esc(u.foto)]);
+const X=Object.fromEntries(I.map(a=>[a[0],a]));
+const svg=(k,t='')=>{if(X[k]?.[5])return `<img src="${X[k][5]}" alt="${t}">`;const a=A[k]||A.kutu;return `<svg viewBox="0 0 200 160" ${t?`role="img" aria-label="${t}"`:'aria-hidden="true"'}><ellipse cx="100" cy="74" rx="92" ry="74" fill="url(#glow)" opacity=".35"/>${ASKI.includes(k)?'':`<g transform="translate(0 276) scale(1 -1)" opacity=".13">${a}</g>`}${a}</svg>`};
+
+/* oda kapsülü */
+const g=(x,y,s,k)=>`<g transform="translate(${x} ${y}) scale(${s})">${A[k].replace(/<ellipse[^>]*>/g,'')}</g>`;
+const tag=(k,x,y,X1,Y1,e)=>`<g class="tag" data-p="${k}" role="button" tabindex="0"><path d="M${x} ${y}L${X1} ${Y1}" stroke="#8fb0ff" stroke-opacity=".7" fill="none"/>${c(x,y,4,'#ff8d63')}<text x="${X1}" y="${Y1+(Y1<y?-8:20)}" text-anchor="${e}">${X[k]?.[2]||''}</text></g>`;
+$('room').innerHTML=`<svg viewBox="0 0 800 500" role="group" aria-label="Kapsül biçiminde bir otel odası: yatak, minibar, kasa ve televizyon">
+<defs><linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#33457d"/><stop offset=".7" stop-color="#1b2750"/></linearGradient><linearGradient id="shell" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#dfe8fb"/><stop offset=".5" stop-color="#8294c0"/><stop offset="1" stop-color="#3a4a78"/></linearGradient><clipPath id="pod"><rect x="58" y="74" width="684" height="342" rx="100"/></clipPath></defs>
+<ellipse cx="400" cy="462" rx="330" ry="20" fill="#050916" opacity=".7"/><ellipse cx="400" cy="462" rx="372" ry="28" fill="none" stroke="#8fb0ff" stroke-opacity=".35"/>
+<path d="M200 428h400l24 32H176z" fill="url(#gK)"/>
+<rect x="32" y="48" width="736" height="394" rx="126" fill="url(#shell)"/><rect x="46" y="62" width="708" height="366" rx="112" fill="#0a1022"/>
+<g clip-path="url(#pod)"><rect x="58" y="74" width="684" height="342" fill="url(#wall)"/>
+${[170,285,515,630].map(x=>`<path d="M${x} 74v262" stroke="#fff" stroke-opacity=".06" stroke-width="2"/>`).join('')}
+<ellipse cx="400" cy="120" rx="300" ry="110" fill="url(#glow)" opacity=".8"/>
+<rect x="58" y="336" width="684" height="80" fill="#121a38"/><rect x="58" y="335" width="684" height="2" fill="#ff8d63" opacity=".85"/>
+<path d="M150 416l90-79h320l90 79z" fill="#fff" opacity=".035"/></g>
+<rect x="66" y="82" width="668" height="326" rx="93" fill="none" stroke="#dbe6ff" stroke-opacity=".75" stroke-width="2"/>
+${c(150,196,46,'#0a1022')}${c(150,196,46,'none','stroke="url(#shell)" stroke-width="6"')}${[[132,180],[160,170],[168,206],[140,214],[152,192]].map(([x,y],i)=>c(x,y,i%2?1:1.700,'#fff')).join('')}<path d="M109 212a46 46 0 0 0 82 0q-40-16-82 0z" fill="#33457d"/>
+<ellipse cx="400" cy="388" rx="196" ry="14" fill="#050916" opacity=".55"/><ellipse cx="400" cy="380" rx="170" ry="16" fill="url(#glow)"/>
+<rect x="262" y="172" width="276" height="170" rx="22" fill="url(#gV)"/>${[331,400,469].map(x=>`<path d="M${x} 180v90" stroke="#0a1022" stroke-opacity=".25" stroke-width="2"/>`).join('')}<rect x="284" y="173" width="232" height="2" rx="1" fill="#fff" opacity=".6"/>
+${p('M284 292q-6-34 8-46 42-8 86 0 12 14 6 46z',F)}${p('M416 292q-6-34 8-46 42-8 86 0 12 14 6 46z',F)}${p('M284 292q50-12 100 0l1-10q-50-10-102 0z',G)}${p('M416 292q50-12 100 0l1-10q-50-10-102 0z',G)}
+${p('M262 290q138-14 276 0l20 74q-158 12-316 0z',F)}${p('M252 328q148 12 296 0l10 36q-158 12-316 0z',W)}${p('M242 364q158 12 316 0l-4 16q-154 8-308 0z',K)}
+${g(560,212,.94,'minibar')}${g(82,266,.72,'kasa')}
+<rect x="574" y="118" width="120" height="70" rx="6" fill="#0a1022"/><rect x="578" y="122" width="112" height="62" rx="4" fill="url(#gW)"/><path d="M578 168q30-22 58-6t54-12v30q0 4-4 4H582q-4 0-4-4z" fill="#0a1022" opacity=".4"/>
+${tag('yatak',400,190,400,30,'middle')}${tag('tv',634,122,690,30,'middle')}${tag('kasa',152,352,152,474,'middle')}${tag('minibar',654,345,654,474,'middle')}
+</svg>`;
+
+let cat='',all=false,cart={};
+try{cart=JSON.parse(localStorage.getItem('otel-liste'))||{}}catch{}
+const fix=o=>Object.fromEntries(Object.entries(o||{}).filter(([k,v])=>X[k]&&v>0).map(([k,v])=>[k,Math.min(99999,Math.round(+v))]));
+cart=fix(cart);
+const nf=n=>n.toLocaleString('tr-TR'),low=s=>s.toLocaleLowerCase('tr');
+const unit=k=>k==='terlik'?'çift':/^(havlu|nevresim|buklet|dis|dikis|ikram)$/.test(k)?'takım':'adet';
+const btn=k=>`<button class="add ${cart[k]?'on':''}" data-add="${k}">${cart[k]?'Listede: '+nf(cart[k])+' '+unit(k):'Listeye ekle'}</button>`;
+
+$('cats').innerHTML=[['','Tümü'],...C].map(a=>`<button class="cat" data-c="${a[0]}" aria-pressed="false">${a[1]}</button>`).join('');
+$('fcat').innerHTML=C.slice(0,6).map(a=>`<button class="lk" data-c="${a[0]}" data-go>${a[1]}</button>`).join('');
+
+function grid(){
+ const q=low($('q').value.trim());
+ const hit=I.filter(a=>(!cat||a[1]===cat)&&(!q||low([a[2],a[3],C.find(c=>c[0]===a[1])[1]].join(' ')).includes(q)));
+ const cut=!cat&&!q&&!all;
+ $('grid').innerHTML=(cut?hit.slice(0,12):hit).map(a=>`<article class="card"><button class="pic" data-p="${a[0]}" aria-label="${a[2]}, ayrıntılar">${svg(a[0])}</button><h3>${a[2]}</h3><p>${a[3]}</p>${btn(a[0])}</article>`).join('')||'<p class="none">Bu aramaya uyan ürün yok. Başka bir kelime deneyin.</p>';
+ $('count').textContent=hit.length+' ürün'+(cat?' · '+C.find(c=>c[0]===cat)[1]:'');
+ $('more').parentNode.hidden=!cut;$('more').parentNode.style.display=cut?'':'none';
+ document.querySelectorAll('.cat').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===cat));
+}
+function msg(){
+ const t=Object.entries(cart).map(([k,n])=>`- ${X[k][2]}: ${nf(n)} ${unit(k)}`).join('\n');
+ return `Merhaba, aşağıdaki ürünler için teklif almak istiyorum.\n${$('h1').value?'\nOtel: '+$('h1').value:''}${$('h2').value?'\nŞehir: '+$('h2').value:''}\n\n${t}${$('h3').value?'\n\nNot: '+$('h3').value:''}`;
+}
+const link=()=>$('wa').href='https://wa.me/'+DATA.firma.whatsapp+'?text='+encodeURIComponent(msg());
+function save(list=true){
+ try{localStorage.setItem('otel-liste',JSON.stringify(cart))}catch{}
+ const e=Object.entries(cart);
+ document.querySelectorAll('[data-n]').forEach(b=>b.textContent=e.length);
+ document.querySelectorAll('[data-add]').forEach(b=>b.outerHTML=btn(b.dataset.add));
+ if(list)$('ql').innerHTML=e.map(([k,n])=>`<li>${svg(k)}<div><b>${X[k][2]}</b><br><button class="rm" data-rm="${k}">Çıkar</button></div><div class="qty"><button data-d="${k}" data-v="-1" aria-label="Azalt">−</button><input id="n-${k}" data-q="${k}" inputmode="numeric" value="${n}" aria-label="${X[k][2]}, ${unit(k)}"><button data-d="${k}" data-v="1" aria-label="Artır">+</button></div></li>`).join('');
+ $('empty').hidden=!!e.length;$('qf').style.display=e.length?'':'none';link();
+}
+function show(k){
+ const a=X[k];
+ $('pi').innerHTML=`<div class="im">${svg(k,a[2])}</div><div class="tx"><h2 id="pt" style="font-size:28px;padding-right:40px">${a[2]}</h2><p style="margin-top:8px;color:var(--soft)">${a[3]}</p><dl>${Object.entries(a[4]).map(([x,y])=>`<dt>${x}</dt><dd>${y}</dd>`).join('')}</dl><div style="display:grid;gap:10px">${btn(k)}<button class="btn dark" data-open>Teklif listemi aç</button></div></div>`;
+ $('pd').open||$('pd').showModal();
+}
+let plan={};
+function calc(){
+ const [o,k,d,g]=[1,2,3,4].map(i=>+$('r'+i).value),geceler=Math.ceil(o*k*d/100*g);
+ $('o1').textContent=o;$('o2').textContent=k;$('o3').textContent='%'+d;$('o4').textContent=g+' gün';
+ plan={buklet:geceler,terlik:geceler,havlu:o*k*3,nevresim:o*3,minibar:o,kasa:o,kat:Math.ceil(o/15)};
+ const why={buklet:g+' günlük tüketim',terlik:g+' günlük tüketim',havlu:'Kişi başı üç takım',nevresim:'Oda başı üç takım',minibar:'Her odaya bir',kasa:'Her odaya bir',kat:'Her 15 odaya bir'};
+ $('res').innerHTML=Object.entries(plan).map(([k,n])=>`<li><div>${X[k][2]}<small>${why[k]}</small></div><div><b>${nf(n)}</b> ${unit(k)}</div></li>`).join('');
+}
+function openCart(){$('pd').close();save();$('qd').open||$('qd').showModal()}
+
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button,a,.tag');
+ if(e.target.tagName==='DIALOG')e.target.close();
+ if(!b)return;const s=b.dataset;
+ if(s.p)show(s.p);
+ if(s.add){cart[s.add]?openCart():(cart[s.add]=1,save())}
+ if('open' in s)openCart();
+ if('x' in s)b.closest('dialog').close();
+ if('c' in s){cat=s.c;if(!cat)all=true;$('q').value='';grid();if('go' in s)$('urunler').scrollIntoView()}
+ if(s.rm){delete cart[s.rm];save()}
+ if(s.d){const n=(cart[s.d]||0)+ +s.v;n>0?cart[s.d]=n:delete cart[s.d];save()}
+ if(b.closest('#nav')){$('nav').classList.remove('open');$('menu').setAttribute('aria-expanded',false)}
+});
+$('menu').addEventListener('click',()=>$('menu').setAttribute('aria-expanded',$('nav').classList.toggle('open')));
+$('q').addEventListener('input',()=>{if($('q').value)cat='';grid()});
+$('more').addEventListener('click',()=>{all=true;grid()});
+$('hesap').addEventListener('input',calc);
+$('room').addEventListener('keydown',e=>{const t=e.target.closest('.tag');if(t&&(e.key==='Enter'||e.key===' ')){e.preventDefault();show(t.dataset.p)}});
+$('addall').addEventListener('click',()=>{Object.assign(cart,plan);openCart()});
+$('ql').addEventListener('input',e=>{const k=e.target.dataset.q,n=parseInt(e.target.value.replace(/\D/g,''));if(n>0){cart[k]=Math.min(n,99999);save(false)}});
+$('ql').addEventListener('change',()=>save());
+$('qf').addEventListener('input',link);
+$('qf').addEventListener('submit',e=>e.preventDefault());
+$('cp').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(msg());$('st').textContent='Liste kopyalandı.'}catch{$('st').textContent='Kopyalanamadı. WhatsApp düğmesini kullanın.'}});
+
+const ids=['r1','r2','r3','r4','h1','h2','h3','q'];
+const H=window.claude?.hot;
+function start(d){
+ if(d?.v){cart=fix(d.cart);cat=d.cat;all=d.all;ids.forEach(i=>{if(d.v[i]!=null)$(i).value=d.v[i]})}
+ calc();grid();save();
+}
+H?.snapshot?.(()=>({cart,cat,all,v:Object.fromEntries(ids.map(i=>[i,$(i).value]))}));
+H?.ready?H.ready(start):start(H?.data);
+})().catch(e=>{console.error(e);document.getElementById('grid').textContent='Ürün listesi yüklenemedi. Sayfayı yenileyin.'});
+</script>
+</body>
+</html>
